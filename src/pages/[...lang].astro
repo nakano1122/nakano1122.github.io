@@ -7,7 +7,7 @@ import {
 	loadDevelopment,
 	loadAwards,
 } from '@/application';
-import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+import { alternateLocalePath, localizePath } from '@/i18n/routing';
 
 import HeroSection from '@/components/sections/HeroSection.astro';
 import ProfileSummarySection from '@/components/sections/ProfileSummarySection.astro';
@@ -19,13 +19,18 @@ import NavigationModal from '@/components/ui/NavigationModal.astro';
 import Footer from '@/components/sections/Footer.astro';
 
 export function getStaticPaths() {
-	return locales.map((lang) => ({ params: { lang } }));
+	return [
+		{ params: { lang: undefined } },
+		{ params: { lang: 'en' } },
+		{ params: { lang: 'ja' } },
+	];
 }
 
-const locale = Astro.params.lang;
-if (!isLocale(locale)) {
-	return Astro.redirect('/ja', 302);
+if (Astro.params.lang === 'ja') {
+	return Astro.redirect('/', 301);
 }
+
+const locale = Astro.params.lang === 'en' ? 'en' : 'ja';
 
 const profile = await loadProfile();
 const jobHistory = await loadJobHistory();

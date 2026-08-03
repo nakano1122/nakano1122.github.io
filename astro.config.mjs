@@ -18,10 +18,11 @@ export default defineConfig({
     include: {
       mdi: ['weather-sunny', 'weather-night', 'email-outline', 'github', 'open-in-new', 'close', 'at', 'translate', 'file-document-outline', 'arrow-right', 'arrow-left', 'chevron-down', 'chevron-left', 'chevron-right'],
     },
-  }), sitemap({
-		// Legacy paths only emit redirect documents. Index canonical locale paths exclusively.
+	}), sitemap({
+		// Index Japanese TOP at /, English TOP at /en, and locale-prefixed lower pages.
 		filter(page) {
-			return /^\/(?:ja|en)(?:\/|$)/.test(new URL(page, 'https://nakano1122.github.io').pathname);
+			const pathname = new URL(page, 'https://nakano1122.github.io').pathname;
+			return pathname === '/' || /^\/en\/?$/.test(pathname) || /^\/(?:ja|en)\/.+/.test(pathname);
 		},
     // 未使用のnamespaceを除外してファイルサイズを削減
     namespaces: {
@@ -36,14 +37,14 @@ export default defineConfig({
 				const pathname = new URL(item.url).pathname;
 				const localizedPath = pathname.replace(/^\/(?:ja|en)(?=\/|$)/, '') || '/';
 				const pagePath = localizedPath === '/'
-					? 'index'
+					? '[...lang]'
 					: localizedPath === '/about/'
 						? 'about'
 						: localizedPath.match(/^\/(research|development)\/[^/]+\/?$/)
 							? `${localizedPath.split('/')[1]}/[id]`
 							: `${localizedPath.replace(/^\//, '').replace(/\/$/, '')}/index`;
         const lastmod = execSync(
-						`git log -1 --format=%cI -- "src/pages/${pagePath}.astro"`,
+						`git log -1 --format=%cI -- ":(literal)src/pages/${pagePath}.astro"`,
           { encoding: 'utf-8' }
         ).trim();
         if (lastmod) {

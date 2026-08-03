@@ -40,8 +40,8 @@ jobHistory:
     startMonth: "2026-06"
     hpLink: https://pd-panda.com/
     position:
-      ja: MLエンジニア（業務委託）
-      en: ML Engineer (Contractor)
+      ja: 機械学習エンジニア（業務委託）
+      en: Machine Learning Engineer (Contractor)
   - company:
       ja: 株式会社ビズリーチ
       en: BizReach, Inc.

@@ -13,7 +13,11 @@ export function getAlternateLocale(locale: Locale): Locale {
 export function localizePath(locale: Locale, path = '/'): string {
 	const normalizedPath = path.startsWith('/') ? path : `/${path}`;
 	const pathWithoutLocale = normalizedPath.replace(/^\/(?:ja|en)(?=\/|$)/, '') || '/';
-	return pathWithoutLocale === '/' ? `/${locale}` : `/${locale}${pathWithoutLocale}`;
+	if (pathWithoutLocale === '/') {
+		return locale === 'ja' ? '/' : '/en';
+	}
+
+	return `/${locale}${pathWithoutLocale}`;
 }
 
 export function alternateLocalePath(locale: Locale, path = '/'): string {

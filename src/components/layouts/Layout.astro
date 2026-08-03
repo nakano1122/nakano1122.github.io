@@ -65,7 +65,7 @@ const japaneseUrl = locale === 'ja' ? canonicalUrl : alternateUrl;
 const englishUrl = locale === 'en' ? canonicalUrl : alternateUrl;
 const ogLocale = locale === 'ja' ? 'ja_JP' : 'en_US';
 const ogAlternateLocale = locale === 'ja' ? 'en_US' : 'ja_JP';
-const isProfilePage = /^\/(?:ja|en)\/?$/.test(Astro.url.pathname);
+const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 ---
 
 <!doctype html>
