@@ -4,7 +4,7 @@ import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 
 import sitemap from "@astrojs/sitemap";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 import remarkBilingual from "./src/plugins/remark-bilingual.mjs";
 
@@ -36,19 +36,27 @@ export default defineConfig({
       try {
 				const pathname = new URL(item.url).pathname;
 				const localizedPath = pathname.replace(/^\/(?:ja|en)(?=\/|$)/, '') || '/';
-				const pagePath = localizedPath === '/'
-					? '[...lang]'
-					: localizedPath === '/about/'
-						? 'about'
-						: localizedPath.match(/^\/(research|development)\/[^/]+\/?$/)
-							? `${localizedPath.split('/')[1]}/[id]`
-							: `${localizedPath.replace(/^\//, '').replace(/\/$/, '')}/index`;
-        const lastmod = execSync(
-						`git log -1 --format=%cI -- ":(literal)src/pages/${pagePath}.astro"`,
-          { encoding: 'utf-8' }
-        ).trim();
+				const routePath = localizedPath.replace(/\/$/, '') || '/';
+				const sourcePaths = routePath === '/'
+					? ['src/pages/[...lang].astro', 'src/contents']
+					: routePath === '/about'
+						? ['src/pages/[lang]/about.astro', 'src/contents/about', 'src/contents/activity']
+						: routePath === '/research'
+							? ['src/pages/[lang]/research/index.astro', 'src/contents/research']
+							: routePath === '/development'
+								? ['src/pages/[lang]/development/index.astro', 'src/contents/developments', 'src/contents/about/awards']
+								: routePath.startsWith('/research/')
+									? ['src/pages/[lang]/research/[id].astro', 'src/contents/research']
+									: routePath.startsWith('/development/')
+										? ['src/pages/[lang]/development/[id].astro', 'src/contents/developments']
+										: [];
+        const lastmod = sourcePaths.length > 0
+					? execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sourcePaths], { encoding: 'utf-8' }).trim()
+					: '';
         if (lastmod) {
           item.lastmod = lastmod;
+				} else {
+					item.lastmod = new Date().toISOString();
         }
       } catch {
         // fallback: use current date

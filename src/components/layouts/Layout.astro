@@ -29,8 +29,8 @@ export interface Props {
 }
 
 const {
-	title: titleValue = "中野暁登 | Portfolio",
-	description: descriptionValue = "中野暁登のポートフォリオサイト",
+	title: titleValue = { ja: "中野暁登", en: "Akito Nakano" },
+	description: descriptionValue = { ja: "中野暁登のポートフォリオ。", en: "Portfolio of Akito Nakano." },
 	keywords: keywordsValue = "",
 	locale = 'ja',
 	alternateHref,
@@ -65,6 +65,8 @@ const japaneseUrl = locale === 'ja' ? canonicalUrl : alternateUrl;
 const englishUrl = locale === 'en' ? canonicalUrl : alternateUrl;
 const ogLocale = locale === 'ja' ? 'ja_JP' : 'en_US';
 const ogAlternateLocale = locale === 'ja' ? 'en_US' : 'ja_JP';
+const socialImageUrl = new URL('/images/avatars.webp', siteUrl).toString();
+const socialImageAlt = locale === 'ja' ? '中野暁登のプロフィール画像' : 'Portrait of Akito Nakano';
 const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 ---
 
@@ -90,6 +92,8 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
+		<meta property="og:image" content={socialImageUrl} />
+		<meta property="og:image:alt" content={socialImageAlt} />
 		<title>{title}</title>
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="alternate" hreflang="ja" href={japaneseUrl} />
@@ -103,8 +107,10 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		<meta name="twitter:card" content="summary" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImageUrl} />
+		<meta name="twitter:image:alt" content={socialImageAlt} />
 		<!-- JSON-LD 構造化データ: プロフィールTOPだけへ出力 -->
-		{isProfilePage && <script type="application/ld+json" set:html={JSON.stringify({
+		{isProfilePage && <script is:inline type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "ProfilePage",
 			"inLanguage": locale,
@@ -112,22 +118,7 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 				"@type": "Person",
 				"name": locale === 'ja' ? "中野暁登" : "Akito Nakano",
 				"alternateName": locale === 'ja' ? "Akito Nakano" : "中野暁登",
-				"url": canonicalUrl,
-				"jobTitle": locale === 'ja' ? "情報検索研究者" : "Information Retrieval Researcher",
-				"affiliation": [
-					{
-						"@type": "EducationalOrganization",
-						"name": "筑波大学人間総合科学学術院"
-					},
-					{
-						"@type": "EducationalOrganization",
-						"name": "静岡大学情報学部"
-					}
-				],
-				"sameAs": [
-					"https://github.com/nakano1122"
-				],
-				"knowsAbout": ["情報検索", "推薦システム", "ミュージアム情報学", "ソフトウェア開発"]
+				"url": canonicalUrl
 			},
 			"name": locale === 'ja' ? seoTitleJa : seoTitleEn,
 			"description": locale === 'ja' ? seoDescriptionJa : seoDescriptionEn
@@ -137,6 +128,9 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
 	</head>
 	<body>
+		<a class="skip-link" href="#main-content">
+			{locale === 'ja' ? 'メインコンテンツへスキップ' : 'Skip to main content'}
+		</a>
 		<header class="site-header">
 			<div class="site-header__inner" style={`--site-header-max-width: ${headerMaxWidth}`}>
 				<div class="site-header__back">
@@ -144,7 +138,7 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 				</div>
 				<div class="site-header__controls">
 					<LanguageToggle locale={locale} alternateHref={alternateHref} />
-					<ThemeToggle />
+					<ThemeToggle locale={locale} />
 				</div>
 			</div>
 		</header>
@@ -256,6 +250,26 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		font-weight: 400;
 		padding-top: 5.5rem;
 		transition: background-color var(--transition-base), color var(--transition-base);
+	}
+
+	.skip-link {
+		position: fixed;
+		inset-block-start: var(--space-md);
+		inset-inline-start: var(--space-md);
+		z-index: 200;
+		padding: var(--space-sm) var(--space-md);
+		background: var(--color-bg-elevated);
+		border: 1px solid var(--color-border);
+		border-radius: 4px;
+		color: var(--color-text);
+		transform: translateY(-200%);
+		transition: transform var(--transition-fast);
+	}
+
+	.skip-link:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+		transform: translateY(0);
 	}
 
 	h1, h2, h3, h4, h5, h6 {

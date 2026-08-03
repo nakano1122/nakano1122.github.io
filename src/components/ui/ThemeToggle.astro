@@ -3,13 +3,21 @@
  * テーマ切り替えボタンコンポーネント
  */
 import { Icon } from 'astro-icon/components';
+import type { Locale } from '@/i18n/routing';
+
+export interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const toggleLabel = locale === 'ja' ? 'テーマを切り替える' : 'Toggle theme';
 ---
 
 <button
 	class="theme-toggle"
 	type="button"
-	aria-label="テーマを切り替える"
-	title="テーマを切り替える"
+	aria-label={toggleLabel}
+	title={toggleLabel}
 >
 	<Icon name="mdi:weather-sunny" class="toggle-icon sun-icon" />
 	<Icon name="mdi:weather-night" class="toggle-icon moon-icon" />

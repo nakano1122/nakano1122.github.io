@@ -29,7 +29,7 @@ const { locale = 'ja' } = Astro.props;
 		<span class="lang-ja">サイト内ナビゲーション</span>
 		<span class="lang-en">Site navigation</span>
 	</h2>
-	<button class="nav-modal-close" id="navModalClose" type="button" aria-label="Close">
+	<button class="nav-modal-close" id="navModalClose" type="button" aria-label={locale === 'ja' ? 'ナビゲーションを閉じる' : 'Close navigation'}>
 		<Icon name="mdi:close" class="close-icon" />
 	</button>
 	<nav class="nav-modal-content">
@@ -72,6 +72,12 @@ const { locale = 'ja' } = Astro.props;
 	const navModalClose = document.getElementById('navModalClose');
 	let previousFocus: HTMLElement | null = null;
 
+	const getFocusableElements = () => navModal
+		? Array.from(navModal.querySelectorAll<HTMLElement>(
+			'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+		)).filter((element) => element.getAttribute('aria-hidden') !== 'true' && element.offsetParent !== null)
+		: [];
+
 	seeMoreBtn?.addEventListener('click', () => {
 		previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 		navModal?.classList.add('is-open');
@@ -98,8 +104,37 @@ const { locale = 'ja' } = Astro.props;
 	});
 
 	document.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape' && navModal?.classList.contains('is-open')) {
+		if (!navModal?.classList.contains('is-open')) return;
+
+		if (e.key === 'Escape') {
 			closeModal();
+			return;
+		}
+
+		if (e.key !== 'Tab') return;
+
+		const focusableElements = getFocusableElements();
+		const firstFocusable = focusableElements[0];
+		const lastFocusable = focusableElements.at(-1);
+
+		if (!firstFocusable || !lastFocusable) {
+			e.preventDefault();
+			return;
+		}
+
+		const activeElement = document.activeElement;
+		if (!navModal.contains(activeElement)) {
+			e.preventDefault();
+			(e.shiftKey ? lastFocusable : firstFocusable).focus();
+			return;
+		}
+
+		if (e.shiftKey && activeElement === firstFocusable) {
+			e.preventDefault();
+			lastFocusable.focus();
+		} else if (!e.shiftKey && activeElement === lastFocusable) {
+			e.preventDefault();
+			firstFocusable.focus();
 		}
 	});
 </script>
