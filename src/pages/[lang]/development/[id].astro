@@ -22,6 +22,10 @@ if (!result) {
 }
 
 const { development, Content } = result;
+const parentPath = development.area === 'academic' ? '/academic' : '/projects';
+const parentLabel = development.area === 'academic'
+	? { ja: '大学・大学院に戻る', en: 'Back to Academic' }
+	: { ja: '学外プロジェクトに戻る', en: 'Back to Projects' };
 const title = {
 	ja: `${development.title.ja} | 開発経験 | 中野暁登`,
 	en: `${development.title.en || development.title.ja} | Development | Akito Nakano`,
@@ -38,9 +42,9 @@ const description = {
 	title={title}
 	description={description}
 	backLink={{
-		href: localizePath(locale, '/development'),
-		labelJa: 'Development に戻る',
-		labelEn: 'Back to Development',
+		href: localizePath(locale, parentPath),
+		labelJa: parentLabel.ja,
+		labelEn: parentLabel.en,
 	}}
 	label={development.name}
 	projectTitle={development.title}

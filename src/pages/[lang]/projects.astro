@@ -1,0 +1,32 @@
+---
+import Layout from '@/components/layouts/Layout.astro';
+import NavigationModal from '@/components/ui/NavigationModal.astro';
+import DevelopmentSection from '@/components/sections/DevelopmentSection.astro';
+import AwardsListSection from '@/components/sections/AwardsListSection.astro';
+import { loadAwardsByCategory, loadDevelopment } from '@/application';
+import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+
+export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
+const locale = Astro.params.lang;
+if (!isLocale(locale)) return Astro.redirect('/ja/projects', 302);
+const [developments, awards] = await Promise.all([loadDevelopment(), loadAwardsByCategory('app-development')]);
+const appProjects = developments.filter((development) => development.area === 'app-development');
+---
+
+<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Projects | Akito Nakano' : '学外プロジェクト | 中野暁登'} titleJa="学外プロジェクト | 中野暁登" titleEn="Projects | Akito Nakano" description={locale === 'en' ? 'App development and hackathon projects outside university.' : '学外で取り組んだアプリ開発とハッカソンの成果を紹介します。'} descriptionJa="学外で取り組んだアプリ開発とハッカソンの成果を紹介します。" descriptionEn="App development and hackathon projects outside university." backLink={{ href: localizePath(locale), labelJa: 'TOP に戻る', labelEn: 'Back to TOP' }}>
+	<main id="main-content" class="main">
+		<header class="page-header"><p class="eyebrow">Projects</p><h1><span class="lang-ja">学外プロジェクト</span><span class="lang-en">Projects</span></h1><p><span class="lang-ja">アプリ開発とハッカソンでの成果です。</span><span class="lang-en">App development and hackathon achievements.</span></p></header>
+		<DevelopmentSection entries={appProjects} title={{ ja: 'アプリ開発', en: 'App Development' }} sectionId="app-development" locale={locale} />
+		<AwardsListSection awards={awards} />
+		<NavigationModal locale={locale} />
+	</main>
+</Layout>
+
+<style>
+	.main { max-width: 900px; margin: 0 auto; padding: 0 var(--space-xl) var(--space-4xl); }
+	.page-header { padding: var(--space-xl) 0 var(--space-3xl); }
+	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-sm); }
+	h1 { font-size: 2rem; margin-bottom: var(--space-md); }
+	.page-header p:last-child { color: var(--color-text-secondary); }
+	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } h1 { font-size: 1.75rem; } }
+</style>

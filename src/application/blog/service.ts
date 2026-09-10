@@ -3,14 +3,21 @@
  */
 
 import type { BlogArticle, BlogPlatform } from '@/domain';
-import { getCollection } from 'astro:content';
 import { fetchZennArticles } from '@/infrastructure/api/zenn-client';
-import { mergeBlogArticles, type BlogCollectionEntry } from './converter';
+import { loadWork } from '@/application/work/loader';
 
 export async function loadAllBlogArticles(): Promise<BlogArticle[]> {
   const zennArticles = await fetchZennArticles();
-  const blogEntries = await getCollection('blogs');
-  return mergeBlogArticles(zennArticles, blogEntries as BlogCollectionEntry[]);
+  const works = await loadWork();
+  const zennConverted = zennArticles.map((article) => ({
+    title: article.title,
+    url: `https://zenn.dev${article.path}`,
+    publishedAt: new Date(article.published_at),
+    platform: 'zenn' as const,
+  }));
+  return [...zennConverted, ...works.flatMap((work) => work.articles)].sort(
+    (a, b) => b.publishedAt.getTime() - a.publishedAt.getTime(),
+  );
 }
 
 export async function loadBlogArticlesByPlatform(platform: BlogPlatform): Promise<BlogArticle[]> {

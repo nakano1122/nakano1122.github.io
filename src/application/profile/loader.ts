@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import type { Profile } from '@/domain';
 
 export async function loadProfile(): Promise<Profile> {
-  const entries = await getCollection('personal');
+  const entries = await getCollection('profile');
   const data = entries[0].data;
 
   return {
@@ -20,5 +20,7 @@ export async function loadProfile(): Promise<Profile> {
     contact: data.contact,
     socialLinks: data.socialLinks,
     seo: data.seo,
+    certifications: data.certifications,
+    recognitions: data.recognitions,
   };
 }

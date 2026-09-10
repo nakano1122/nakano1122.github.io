@@ -1,0 +1,41 @@
+---
+import Layout from '@/components/layouts/Layout.astro';
+import NavigationModal from '@/components/ui/NavigationModal.astro';
+import EducationSection from '@/components/sections/EducationSection.astro';
+import ResearchSection from '@/components/sections/ResearchSection.astro';
+import DevelopmentSection from '@/components/sections/DevelopmentSection.astro';
+import TalksSection from '@/components/sections/TalksSection.astro';
+import AwardsListSection from '@/components/sections/AwardsListSection.astro';
+import { loadAwardsByCategory, loadDevelopment, loadEducationWithContent, loadResearch, loadTalks } from '@/application';
+import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+
+export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
+const locale = Astro.params.lang;
+if (!isLocale(locale)) return Astro.redirect('/ja/academic', 302);
+
+const [educationEntries, researchEntries, developments, talks, awards] = await Promise.all([
+	loadEducationWithContent(), loadResearch(), loadDevelopment(), loadTalks(), loadAwardsByCategory('academic'),
+]);
+const academicProjects = developments.filter((development) => development.area === 'academic');
+---
+
+<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Academic | Akito Nakano' : '大学・大学院 | 中野暁登'} titleJa="大学・大学院 | 中野暁登" titleEn="Academic | Akito Nakano" description={locale === 'en' ? 'Research, development, talks, and awards from academic work.' : '大学・大学院での研究、開発、発表、受賞を紹介します。'} descriptionJa="大学・大学院での研究、開発、発表、受賞を紹介します。" descriptionEn="Research, development, talks, and awards from academic work." backLink={{ href: localizePath(locale), labelJa: 'TOP に戻る', labelEn: 'Back to TOP' }}>
+	<main id="main-content" class="main">
+		<header class="page-header"><p class="eyebrow">Academic</p><h1><span class="lang-ja">大学・大学院</span><span class="lang-en">Academic</span></h1><p><span class="lang-ja">研究室で取り組んだ研究、開発、発表、受賞です。</span><span class="lang-en">Research, development, talks, and awards from laboratory work.</span></p></header>
+		<EducationSection entries={educationEntries} />
+		<ResearchSection entries={researchEntries} title={{ ja: '研究テーマ', en: 'Research' }} locale={locale} />
+		<DevelopmentSection entries={academicProjects} title={{ ja: '研究室での開発', en: 'Laboratory Development' }} sectionId="academic-projects" locale={locale} />
+		<TalksSection talks={talks} />
+		<AwardsListSection awards={awards} />
+		<NavigationModal locale={locale} />
+	</main>
+</Layout>
+
+<style>
+	.main { max-width: 900px; margin: 0 auto; padding: 0 var(--space-xl) var(--space-4xl); }
+	.page-header { padding: var(--space-xl) 0 var(--space-3xl); }
+	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-sm); }
+	h1 { font-size: 2rem; margin-bottom: var(--space-md); }
+	.page-header p:last-child { color: var(--color-text-secondary); }
+	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } h1 { font-size: 1.75rem; } }
+</style>

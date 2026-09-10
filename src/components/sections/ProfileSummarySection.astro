@@ -2,19 +2,17 @@
 /**
  * TOP 用プロフィール概要セクション
  */
-import type { Development, JobHistory, Profile, Research } from '@/domain';
+import type { Development, Profile, Research } from '@/domain';
 import { localizePath, type Locale } from '@/i18n/routing';
 
 export interface Props {
 	profile: Profile;
-	jobHistory: JobHistory;
 	researchEntries: Research[];
 	developmentEntries: Development[];
 	locale?: Locale;
 }
 
-const { profile, jobHistory, researchEntries, developmentEntries, locale = 'ja' } = Astro.props;
-const currentJobs = jobHistory.entries.filter((job) => !job.period.endDate);
+const { profile, researchEntries, developmentEntries, locale = 'ja' } = Astro.props;
 const currentResearchEntries = researchEntries.filter((research) => !research.period.endDate);
 const currentDevelopmentEntries = developmentEntries.filter((development) => !development.period.endDate);
 
@@ -27,15 +25,6 @@ const activityItems = [
 		labelEn: 'Research',
 		title: research.title,
 		description: research.summary,
-	})),
-	...currentJobs.map((job) => ({
-		type: 'career',
-		href: job.website || `${localizePath(locale, '/about')}#career`,
-		external: Boolean(job.website),
-		labelJa: '仕事',
-		labelEn: 'Work',
-		title: job.company,
-		description: job.position,
 	})),
 	...currentDevelopmentEntries.map((development) => ({
 		type: 'development',
@@ -61,12 +50,12 @@ const activityItems = [
 			<span class="lang-en">{profile.bio.en}</span>
 		</p>
 		<div class="profile-actions">
-			<a class="primary-link" href={localizePath(locale, '/research')}>
-				<span class="lang-ja">研究テーマを見る</span>
-				<span class="lang-en">Explore research</span>
+			<a class="primary-link" href={localizePath(locale, '/academic')}>
+				<span class="lang-ja">大学・大学院での成果を見る</span>
+				<span class="lang-en">Explore academic work</span>
 				<span aria-hidden="true">→</span>
 			</a>
-			<a class="secondary-link" href={localizePath(locale, '/about')}>
+			<a class="secondary-link" href={localizePath(locale, '/profile')}>
 				<span class="lang-ja">プロフィールを見る</span>
 				<span class="lang-en">View profile</span>
 			</a>

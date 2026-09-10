@@ -19,6 +19,7 @@ export async function loadDevelopment(): Promise<Development[]> {
 
     const development: Development = {
       id: data.id,
+      area: data.area,
       period: {
         startDate: data.startDate,
         endDate: data.endDate,
@@ -48,6 +49,7 @@ export async function loadDevelopmentWithContent() {
 
       const development: Development = {
         id: data.id,
+        area: data.area,
         period: {
           startDate: data.startDate,
           endDate: data.endDate,
@@ -79,6 +81,7 @@ export async function loadDevelopmentById(id: string) {
 
   const development: Development = {
     id: data.id,
+    area: data.area,
     period: {
       startDate: data.startDate,
       endDate: data.endDate,

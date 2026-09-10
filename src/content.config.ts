@@ -1,8 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const personal = defineCollection({
-	loader: glob({ pattern: 'personal.md', base: './src/contents/about' }),
+const profile = defineCollection({
+	loader: glob({ pattern: 'profile.md', base: './src/contents' }),
 	schema: z.object({
 		seo: z.object({
 			title: z.object({ ja: z.string(), en: z.string() }),
@@ -29,20 +29,25 @@ const personal = defineCollection({
 				.optional(),
 			zenn: z.string().optional(),
 		}),
-		jobHistory: z.array(
+		certifications: z.array(
 			z.object({
-				company: z.object({ ja: z.string(), en: z.string() }),
-				startMonth: z.string(),
-				finishMonth: z.string().optional(),
-				hpLink: z.string().optional(),
-				position: z.object({ ja: z.string(), en: z.string() }),
+				date: z.coerce.date(),
+				name: z.object({ ja: z.string(), en: z.string() }),
+			}),
+		),
+		recognitions: z.array(
+			z.object({
+				date: z.coerce.date(),
+				title: z.object({ ja: z.string(), en: z.string() }),
+				summary: z.object({ ja: z.string(), en: z.string() }),
+				links: z.array(z.string()).optional(),
 			}),
 		),
 	}),
 });
 
 const research = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/contents/research/topics' }),
+	loader: glob({ pattern: '**/research.md', base: './src/contents/academic' }),
 	schema: z.object({
 		id: z.string(),
 		title_ja: z.string(),
@@ -59,7 +64,7 @@ const research = defineCollection({
 });
 
 const papers = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/contents/research/papers' }),
+	loader: glob({ pattern: '**/papers/*.md', base: './src/contents/academic' }),
 	schema: z.object({
 		date: z.coerce.date(),
 		title_ja: z.string(),
@@ -75,9 +80,10 @@ const papers = defineCollection({
 });
 
 const developments = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/contents/developments' }),
+	loader: glob({ pattern: '**/project.md', base: './src/contents' }),
 	schema: z.object({
 		id: z.string(),
+		area: z.enum(['academic', 'app-development', 'machine-learning']),
 		startDate: z.coerce.date(),
 		endDate: z.coerce.date().optional(),
 		name_ja: z.string(),
@@ -93,20 +99,20 @@ const developments = defineCollection({
 });
 
 const awards = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/contents/about/awards' }),
+	loader: glob({ pattern: '**/awards/*.md', base: './src/contents' }),
 	schema: z.object({
 		date: z.coerce.date(),
 		title_ja: z.string(),
 		title_en: z.string().optional(),
 		summary_ja: z.string().optional(),
 		summary_en: z.string().optional(),
-		category: z.enum(['research', 'development', 'education']),
+		category: z.enum(['academic', 'app-development', 'machine-learning']),
 		links: z.array(z.string()).optional(),
 	}),
 });
 
 const education = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/contents/about/education' }),
+	loader: glob({ pattern: '*/index.md', base: './src/contents/academic' }),
 	schema: z.object({
 		startDate: z.coerce.date(),
 		endDate: z.coerce.date().optional(),
@@ -122,27 +128,29 @@ const education = defineCollection({
 	}),
 });
 
-const certifications = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/contents/about/certifications' }),
+const work = defineCollection({
+	loader: glob({ pattern: '*.md', base: './src/contents/work' }),
 	schema: z.object({
-		date: z.coerce.date(),
-		name_ja: z.string(),
-		name_en: z.string().optional(),
-	}),
-});
-
-const blogs = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/contents/activity/blogs' }),
-	schema: z.object({
-		date: z.coerce.date(),
-		title: z.string(),
-		url: z.string(),
-		platform: z.enum(['note']),
+		company: z.object({ ja: z.string(), en: z.string() }),
+		startDate: z.coerce.date(),
+		endDate: z.coerce.date().optional(),
+		website: z.string().optional(),
+		position: z.object({ ja: z.string(), en: z.string() }),
+		articles: z
+			.array(
+				z.object({
+					date: z.coerce.date(),
+					title: z.string(),
+					url: z.string(),
+					platform: z.enum(['note']),
+				}),
+			)
+			.default([]),
 	}),
 });
 
 const talks = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/contents/activity/talks' }),
+	loader: glob({ pattern: '**/anouncements/*.md', base: './src/contents/academic' }),
 	schema: z.object({
 		date: z.coerce.date(),
 		title_ja: z.string(),
@@ -153,4 +161,4 @@ const talks = defineCollection({
 	}),
 });
 
-export const collections = { personal, research, papers, developments, awards, education, certifications, blogs, talks };
+export const collections = { profile, research, papers, developments, awards, education, work, talks };

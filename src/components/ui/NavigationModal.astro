@@ -33,34 +33,44 @@ const { locale = 'ja' } = Astro.props;
 		<Icon name="mdi:close" class="close-icon" />
 	</button>
 	<nav class="nav-modal-content">
-		<a href={localizePath(locale, '/about')} class="nav-modal-link">
+		<a href={localizePath(locale, '/profile')} class="nav-modal-link">
 			<span class="nav-link-title">
 				<span class="lang-ja">プロフィール</span>
 				<span class="lang-en">About</span>
 			</span>
 			<span class="nav-link-desc">
-				<span class="lang-ja">経歴・学歴・受賞歴・資格</span>
-				<span class="lang-en">Experience, Education, Awards & Certifications</span>
+				<span class="lang-ja">所属・資格・表彰</span>
+				<span class="lang-en">Affiliation, certifications, and recognition</span>
 			</span>
 		</a>
-		<a href={localizePath(locale, '/research')} class="nav-modal-link">
+		<a href={localizePath(locale, '/academic')} class="nav-modal-link">
 			<span class="nav-link-title">
-				<span class="lang-ja">研究</span>
-				<span class="lang-en">Research</span>
+				<span class="lang-ja">大学・大学院</span>
+				<span class="lang-en">Academic</span>
 			</span>
 			<span class="nav-link-desc">
-				<span class="lang-ja">共同研究から広がる、検索・推薦の研究テーマと論文</span>
-				<span class="lang-en">Research themes, joint projects, and publications on search and recommendation</span>
+				<span class="lang-ja">研究室での研究・開発・発表・受賞</span>
+				<span class="lang-en">Research, development, talks, and awards</span>
 			</span>
 		</a>
-		<a href={localizePath(locale, '/development')} class="nav-modal-link">
+		<a href={localizePath(locale, '/projects')} class="nav-modal-link">
 			<span class="nav-link-title">
-				<span class="lang-ja">開発経験</span>
-				<span class="lang-en">Development</span>
+				<span class="lang-ja">学外プロジェクト</span>
+				<span class="lang-en">Projects</span>
 			</span>
 			<span class="nav-link-desc">
-				<span class="lang-ja">研究活動に寄り添う、プロダクト開発・ハッカソンの経験</span>
-				<span class="lang-en">Product development and hackathon experience alongside research</span>
+				<span class="lang-ja">アプリ開発とハッカソンの成果</span>
+				<span class="lang-en">App development and hackathon achievements</span>
+			</span>
+		</a>
+		<a href={localizePath(locale, '/work')} class="nav-modal-link">
+			<span class="nav-link-title">
+				<span class="lang-ja">業務</span>
+				<span class="lang-en">Work</span>
+			</span>
+			<span class="nav-link-desc">
+				<span class="lang-ja">業務でのソフトウェア開発と執筆</span>
+				<span class="lang-en">Software development and writing</span>
 			</span>
 		</a>
 	</nav>

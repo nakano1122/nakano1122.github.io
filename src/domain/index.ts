@@ -17,3 +17,4 @@ export * from './paper';
 export * from './profile';
 export * from './research';
 export * from './talk';
+export * from './work';

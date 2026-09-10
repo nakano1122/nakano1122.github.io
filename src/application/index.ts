@@ -32,3 +32,6 @@ export { loadResearch, loadResearchWithContent, loadResearchById } from './resea
 
 // Talk
 export { loadTalks } from './talk/loader';
+
+// Work
+export { loadWork } from './work/loader';

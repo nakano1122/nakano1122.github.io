@@ -44,10 +44,10 @@ const { href, image, title, label, collaborator, summary, cta } = Astro.props;
         </span>
       </span>
     )}
-    <h2 class="card-title">
+    <h3 class="card-title">
       <span class="lang-ja">{title.ja}</span>
       <span class="lang-en">{title.en || title.ja}</span>
-    </h2>
+    </h3>
     {summary && (
       <p class="card-summary">
         <span class="lang-ja">{summary.ja}</span>

@@ -39,16 +39,18 @@ export default defineConfig({
 				const routePath = localizedPath.replace(/\/$/, '') || '/';
 				const sourcePaths = routePath === '/'
 					? ['src/pages/[...lang].astro', 'src/contents']
-					: routePath === '/about'
-						? ['src/pages/[lang]/about.astro', 'src/contents/about', 'src/contents/activity']
-						: routePath === '/research'
-							? ['src/pages/[lang]/research/index.astro', 'src/contents/research']
-							: routePath === '/development'
-								? ['src/pages/[lang]/development/index.astro', 'src/contents/developments', 'src/contents/about/awards']
+					: routePath === '/profile'
+						? ['src/pages/[lang]/profile.astro', 'src/contents/profile.md']
+						: routePath === '/academic'
+							? ['src/pages/[lang]/academic.astro', 'src/contents/academic']
+							: routePath === '/projects'
+								? ['src/pages/[lang]/projects.astro', 'src/contents/projects']
+								: routePath === '/work'
+									? ['src/pages/[lang]/work.astro', 'src/contents/work']
 								: routePath.startsWith('/research/')
-									? ['src/pages/[lang]/research/[id].astro', 'src/contents/research']
+									? ['src/pages/[lang]/research/[id].astro', 'src/contents/academic']
 									: routePath.startsWith('/development/')
-										? ['src/pages/[lang]/development/[id].astro', 'src/contents/developments']
+										? ['src/pages/[lang]/development/[id].astro', 'src/contents/academic', 'src/contents/projects']
 										: [];
         const lastmod = sourcePaths.length > 0
 					? execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sourcePaths], { encoding: 'utf-8' }).trim()

@@ -5,7 +5,7 @@
 
 import type { BilingualText, ExternalLink } from '@/types';
 
-export type AwardCategory = 'research' | 'development' | 'education';
+export type AwardCategory = 'academic' | 'app-development' | 'machine-learning';
 
 export interface Award {
   date: Date;

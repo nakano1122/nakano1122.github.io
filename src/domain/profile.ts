@@ -3,7 +3,7 @@
  * @see docs/domain-model.md
  */
 
-import type { BilingualText, Email, AtCoderProfile } from '@/types';
+import type { BilingualText, Email, AtCoderProfile, ExternalLink } from '@/types';
 
 export type ProfileText = BilingualText & { en: string };
 
@@ -36,4 +36,18 @@ export interface Profile {
   contact: Contact;
   socialLinks: SocialLinks;
   seo: SEO;
+  certifications: ProfileCertification[];
+  recognitions: Recognition[];
+}
+
+export interface ProfileCertification {
+  date: Date;
+  name: ProfileText;
+}
+
+export interface Recognition {
+  date: Date;
+  title: ProfileText;
+  summary: ProfileText;
+  links?: ExternalLink[];
 }

@@ -1,0 +1,57 @@
+---
+import Layout from '@/components/layouts/Layout.astro';
+import NavigationModal from '@/components/ui/NavigationModal.astro';
+import { loadWork } from '@/application';
+import { formatYearMonth } from '@/infrastructure/formatters/date';
+import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+
+export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
+const locale = Astro.params.lang;
+if (!isLocale(locale)) return Astro.redirect('/ja/work', 302);
+const works = await loadWork();
+const formatPeriod = (startDate: Date, endDate?: Date) =>
+	`${formatYearMonth(startDate)} - ${endDate ? formatYearMonth(endDate) : locale === 'en' ? 'Present' : '現在'}`;
+const articles = works.flatMap((work) =>
+	work.articles.map((article) => ({ ...article, company: work.company })),
+);
+---
+
+<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Work | Akito Nakano' : '業務 | 中野暁登'} titleJa="業務 | 中野暁登" titleEn="Work | Akito Nakano" description={locale === 'en' ? 'Software development and writing experience.' : '業務でのソフトウェア開発と執筆を紹介します。'} descriptionJa="業務でのソフトウェア開発と執筆を紹介します。" descriptionEn="Software development and writing experience." backLink={{ href: localizePath(locale), labelJa: 'TOP に戻る', labelEn: 'Back to TOP' }}>
+	<main id="main-content" class="main">
+		<header class="page-header"><p class="eyebrow">Work</p><h1><span class="lang-ja">業務</span><span class="lang-en">Work</span></h1></header>
+		<div class="work-list">
+			{works.map((work) => (
+				<section class="work-card">
+					<p class="period">{formatPeriod(work.period.startDate, work.period.endDate)}</p>
+					<h2><span class="lang-ja">{work.company.ja}</span><span class="lang-en">{work.company.en || work.company.ja}</span></h2>
+					<p class="position"><span class="lang-ja">{work.position.ja}</span><span class="lang-en">{work.position.en || work.position.ja}</span></p>
+					{work.website && <a class="company-link" href={work.website} target="_blank" rel="noopener noreferrer"><span class="lang-ja">企業サイトを見る</span><span class="lang-en">Visit company site</span> →</a>}
+				</section>
+			))}
+		</div>
+		{articles.length > 0 && (
+			<section class="articles" aria-labelledby="articles-title">
+				<h2 id="articles-title"><span class="lang-ja">執筆</span><span class="lang-en">Writing</span></h2>
+				<div>{articles.map((article) => <a href={article.url} target="_blank" rel="noopener noreferrer" class="article"><span>{article.title}</span><span><span class="lang-ja">{article.company.ja} · {formatYearMonth(article.publishedAt)}</span><span class="lang-en">{article.company.en || article.company.ja} · {formatYearMonth(article.publishedAt)}</span> →</span></a>)}</div>
+			</section>
+		)}
+		<NavigationModal locale={locale} />
+	</main>
+</Layout>
+
+<style>
+	.main { max-width: 800px; margin: 0 auto; padding: var(--space-xl) var(--space-xl) var(--space-4xl); }
+	.page-header { padding-bottom: var(--space-2xl); }
+	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-sm); }
+	h1 { font-size: 2rem; }
+	.work-list { display: flex; flex-direction: column; gap: var(--space-lg); margin-bottom: var(--space-3xl); }
+	.work-card { padding: var(--space-xl); border: 1px solid var(--color-border); border-radius: 8px; }
+	.period { color: var(--color-text-muted); font-size: .85rem; margin-bottom: var(--space-xs); }
+	.work-card h2 { font-size: 1.25rem; margin-bottom: var(--space-xs); }
+	.position { color: var(--color-text-secondary); margin-bottom: var(--space-md); }
+	.company-link { font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+	.articles h2 { font-size: 1.25rem; margin-bottom: var(--space-lg); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-border); }
+	.article { display: flex; justify-content: space-between; gap: var(--space-lg); padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-border); }
+	.article span:last-child { flex: 0 0 auto; color: var(--color-text-muted); font-size: .85rem; }
+	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } h1 { font-size: 1.75rem; } .article { flex-direction: column; gap: var(--space-xs); } }
+</style>
