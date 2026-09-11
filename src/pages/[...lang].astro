@@ -1,18 +1,17 @@
 ---
-import Layout from '@/components/layouts/Layout.astro';
+import Layout from '@/components/Layout.astro';
 import {
 	loadProfile,
 	loadResearch,
 	loadDevelopment,
-} from '@/application';
-import { alternateLocalePath, localizePath } from '@/i18n/routing';
+} from '@/lib/content';
+import { alternateLocalePath } from '@/i18n/routing';
 
-import HeroSection from '@/components/sections/HeroSection.astro';
-import ProfileSummarySection from '@/components/sections/ProfileSummarySection.astro';
-import ResearchSection from '@/components/sections/ResearchSection.astro';
-import DevelopmentSection from '@/components/sections/DevelopmentSection.astro';
-import NavigationModal from '@/components/ui/NavigationModal.astro';
-import Footer from '@/components/sections/Footer.astro';
+import HeroSection from '@/components/HeroSection.astro';
+import ProfileSummarySection from '@/components/ProfileSummarySection.astro';
+import ProfileHighlightsSection from '@/components/ProfileHighlightsSection.astro';
+import ActivityNavigationSection from '@/components/ActivityNavigationSection.astro';
+import Footer from '@/components/Footer.astro';
 
 export function getStaticPaths() {
 	return [
@@ -65,9 +64,8 @@ const description = {
 				developmentEntries={projectEntries}
 				locale={locale}
 			/>
-			<ResearchSection entries={researchEntries} title={{ ja: '大学・大学院での研究', en: 'Academic Research' }} actionHref={localizePath(locale, '/academic')} locale={locale} />
-			<DevelopmentSection entries={projectEntries} title={{ ja: '学外アプリ開発', en: 'App Development' }} sectionId="projects" actionHref={localizePath(locale, '/projects')} locale={locale} />
-			<NavigationModal locale={locale} />
+			<ProfileHighlightsSection profile={profile} />
+			<ActivityNavigationSection locale={locale} />
 		</div>
 
 		<Footer profile={profile} />

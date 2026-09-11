@@ -50,7 +50,7 @@ export default defineConfig({
 								: routePath.startsWith('/research/')
 									? ['src/pages/[lang]/research/[id].astro', 'src/contents/academic']
 									: routePath.startsWith('/development/')
-										? ['src/pages/[lang]/development/[id].astro', 'src/contents/academic', 'src/contents/projects']
+									? ['src/pages/[lang]/development/[id].astro', 'src/contents/academic', 'src/contents/projects']
 										: [];
         const lastmod = sourcePaths.length > 0
 					? execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sourcePaths], { encoding: 'utf-8' }).trim()

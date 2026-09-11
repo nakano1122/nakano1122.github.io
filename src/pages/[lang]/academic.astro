@@ -1,41 +1,39 @@
 ---
-import Layout from '@/components/layouts/Layout.astro';
-import NavigationModal from '@/components/ui/NavigationModal.astro';
-import EducationSection from '@/components/sections/EducationSection.astro';
-import ResearchSection from '@/components/sections/ResearchSection.astro';
-import DevelopmentSection from '@/components/sections/DevelopmentSection.astro';
-import TalksSection from '@/components/sections/TalksSection.astro';
-import AwardsListSection from '@/components/sections/AwardsListSection.astro';
-import { loadAwardsByCategory, loadDevelopment, loadEducationWithContent, loadResearch, loadTalks } from '@/application';
-import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+import Layout from '@/components/Layout.astro';
+import AcademicInstitutionSection from '@/components/AcademicInstitutionSection.astro';
+import { loadAwardsByCategory, loadDevelopment, loadEducation, loadResearch, loadTalks } from '@/lib/content';
+import { alternateLocalePath, isLocale, locales } from '@/i18n/routing';
 
 export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
 const locale = Astro.params.lang;
 if (!isLocale(locale)) return Astro.redirect('/ja/academic', 302);
 
 const [educationEntries, researchEntries, developments, talks, awards] = await Promise.all([
-	loadEducationWithContent(), loadResearch(), loadDevelopment(), loadTalks(), loadAwardsByCategory('academic'),
+	loadEducation(), loadResearch(), loadDevelopment(), loadTalks(), loadAwardsByCategory('academic'),
 ]);
 const academicProjects = developments.filter((development) => development.area === 'academic');
+const institutions = educationEntries.map((education, index) => ({
+	order: index + 1,
+	education,
+	research: researchEntries.filter((entry) => entry.organization === education.id),
+	development: academicProjects.filter((entry) => entry.organization === education.id),
+	talks: talks.filter((entry) => entry.organization === education.id),
+	awards: awards.filter((entry) => entry.organization === education.id),
+}));
 ---
 
-<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Academic | Akito Nakano' : '大学・大学院 | 中野暁登'} titleJa="大学・大学院 | 中野暁登" titleEn="Academic | Akito Nakano" description={locale === 'en' ? 'Research, development, talks, and awards from academic work.' : '大学・大学院での研究、開発、発表、受賞を紹介します。'} descriptionJa="大学・大学院での研究、開発、発表、受賞を紹介します。" descriptionEn="Research, development, talks, and awards from academic work." backLink={{ href: localizePath(locale), labelJa: 'TOP に戻る', labelEn: 'Back to TOP' }}>
+<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Academic Activities | Akito Nakano' : '学内の活動 | 中野暁登'} titleJa="学内の活動 | 中野暁登" titleEn="Academic Activities | Akito Nakano" description={locale === 'en' ? 'Research, development, talks, and awards from academic work.' : '大学・大学院での研究、開発、発表、受賞を紹介します。'} descriptionJa="大学・大学院での研究、開発、発表、受賞を紹介します。" descriptionEn="Research, development, talks, and awards from academic work.">
 	<main id="main-content" class="main">
-		<header class="page-header"><p class="eyebrow">Academic</p><h1><span class="lang-ja">大学・大学院</span><span class="lang-en">Academic</span></h1><p><span class="lang-ja">研究室で取り組んだ研究、開発、発表、受賞です。</span><span class="lang-en">Research, development, talks, and awards from laboratory work.</span></p></header>
-		<EducationSection entries={educationEntries} />
-		<ResearchSection entries={researchEntries} title={{ ja: '研究テーマ', en: 'Research' }} locale={locale} />
-		<DevelopmentSection entries={academicProjects} title={{ ja: '研究室での開発', en: 'Laboratory Development' }} sectionId="academic-projects" locale={locale} />
-		<TalksSection talks={talks} />
-		<AwardsListSection awards={awards} />
-		<NavigationModal locale={locale} />
+		<header class="page-header"><h1><span class="lang-ja">学内の活動</span><span class="lang-en">Academic Activities</span></h1></header>
+		{institutions.map((institution) => <AcademicInstitutionSection {...institution} locale={locale} />)}
 	</main>
 </Layout>
 
 <style>
-	.main { max-width: 900px; margin: 0 auto; padding: 0 var(--space-xl) var(--space-4xl); }
-	.page-header { padding: var(--space-xl) 0 var(--space-3xl); }
+	.main { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-xl) var(--space-5xl); }
+	.page-header { max-width: 44rem; padding: clamp(var(--space-3xl), 9vw, var(--space-5xl)) 0 var(--space-4xl); }
 	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-sm); }
-	h1 { font-size: 2rem; margin-bottom: var(--space-md); }
+	h1 { font-size: clamp(2.3rem, 5vw, 4.25rem); letter-spacing: -.04em; margin-bottom: var(--space-lg); }
 	.page-header p:last-child { color: var(--color-text-secondary); }
-	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } h1 { font-size: 1.75rem; } }
+	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } .page-header { padding: var(--space-3xl) 0 var(--space-2xl); } h1 { font-size: 2.25rem; } }
 </style>

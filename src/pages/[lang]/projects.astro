@@ -1,10 +1,9 @@
 ---
-import Layout from '@/components/layouts/Layout.astro';
-import NavigationModal from '@/components/ui/NavigationModal.astro';
-import DevelopmentSection from '@/components/sections/DevelopmentSection.astro';
-import AwardsListSection from '@/components/sections/AwardsListSection.astro';
-import { loadAwardsByCategory, loadDevelopment } from '@/application';
-import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+import Layout from '@/components/Layout.astro';
+import DevelopmentSection from '@/components/DevelopmentSection.astro';
+import AwardsListSection from '@/components/AwardsListSection.astro';
+import { loadAwardsByCategory, loadDevelopment } from '@/lib/content';
+import { alternateLocalePath, isLocale, locales } from '@/i18n/routing';
 
 export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
 const locale = Astro.params.lang;
@@ -13,12 +12,11 @@ const [developments, awards] = await Promise.all([loadDevelopment(), loadAwardsB
 const appProjects = developments.filter((development) => development.area === 'app-development');
 ---
 
-<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Projects | Akito Nakano' : '学外プロジェクト | 中野暁登'} titleJa="学外プロジェクト | 中野暁登" titleEn="Projects | Akito Nakano" description={locale === 'en' ? 'App development and hackathon projects outside university.' : '学外で取り組んだアプリ開発とハッカソンの成果を紹介します。'} descriptionJa="学外で取り組んだアプリ開発とハッカソンの成果を紹介します。" descriptionEn="App development and hackathon projects outside university." backLink={{ href: localizePath(locale), labelJa: 'TOP に戻る', labelEn: 'Back to TOP' }}>
+	<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'App Development | Akito Nakano' : 'アプリ開発 | 中野暁登'} titleJa="アプリ開発 | 中野暁登" titleEn="App Development | Akito Nakano" description={locale === 'en' ? 'Apps and hackathon work pursued independently.' : '個人で取り組んだアプリ開発とハッカソンの成果を紹介します。'} descriptionJa="個人で取り組んだアプリ開発とハッカソンの成果を紹介します。" descriptionEn="Apps and hackathon work pursued independently.">
 	<main id="main-content" class="main">
-		<header class="page-header"><p class="eyebrow">Projects</p><h1><span class="lang-ja">学外プロジェクト</span><span class="lang-en">Projects</span></h1><p><span class="lang-ja">アプリ開発とハッカソンでの成果です。</span><span class="lang-en">App development and hackathon achievements.</span></p></header>
-		<DevelopmentSection entries={appProjects} title={{ ja: 'アプリ開発', en: 'App Development' }} sectionId="app-development" locale={locale} />
+		<header class="page-header"><h1><span class="lang-ja">ハッカソン</span><span class="lang-en">App Development</span></h1></header>
+		<DevelopmentSection entries={appProjects} title={{ ja: 'アプリ開発', en: 'App Development' }} sectionId="personal-development" locale={locale} />
 		<AwardsListSection awards={awards} />
-		<NavigationModal locale={locale} />
 	</main>
 </Layout>
 

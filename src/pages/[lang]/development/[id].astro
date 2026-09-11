@@ -1,6 +1,6 @@
 ---
-import ProjectDetailLayout from '@/components/layouts/ProjectDetailLayout.astro';
-import { loadDevelopment, loadDevelopmentById } from '@/application';
+import ProjectDetailLayout from '@/components/ProjectDetailLayout.astro';
+import { loadDevelopment, loadDevelopmentById } from '@/lib/content';
 import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
 
 export async function getStaticPaths() {
@@ -24,14 +24,14 @@ if (!result) {
 const { development, Content } = result;
 const parentPath = development.area === 'academic' ? '/academic' : '/projects';
 const parentLabel = development.area === 'academic'
-	? { ja: '大学・大学院に戻る', en: 'Back to Academic' }
-	: { ja: '学外プロジェクトに戻る', en: 'Back to Projects' };
+	? { ja: '学内の活動に戻る', en: 'Back to Academic Activities' }
+	: { ja: 'アプリ開発に戻る', en: 'Back to App Development' };
 const title = {
-	ja: `${development.title.ja} | 開発経験 | 中野暁登`,
+	ja: `${development.title.ja} | 開発 | 中野暁登`,
 	en: `${development.title.en || development.title.ja} | Development | Akito Nakano`,
 };
 const description = {
-	ja: `中野暁登の開発経験「${development.title.ja}」の詳細です。`,
+	ja: `中野暁登の開発「${development.title.ja}」の詳細です。`,
 	en: `Software development experience by Akito Nakano: "${development.title.en || development.title.ja}".`,
 };
 ---

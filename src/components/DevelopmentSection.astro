@@ -3,9 +3,9 @@
  * Development セクションコンポーネント
  * TOP と /development で共通利用
  */
-import type { Development } from '@/domain';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
-import ProjectCardGrid from '@/components/ui/ProjectCardGrid.astro';
+import type { Development } from '@/lib/content';
+import SectionHeader from './SectionHeader.astro';
+import ProjectCardGrid from './ProjectCardGrid.astro';
 import { localizePath, type Locale } from '@/i18n/routing';
 
 export interface Props {
@@ -15,13 +15,14 @@ export interface Props {
 	showHeader?: boolean;
 	actionHref?: string;
 	locale?: Locale;
+	headingLevel?: 3 | 4;
 }
 
-const { entries, title = { ja: '開発経験', en: 'Development' }, sectionId = 'development', showHeader = true, actionHref, locale = 'ja' } = Astro.props;
+const { entries, title = { ja: '開発経験', en: 'Development' }, sectionId = 'development', showHeader = true, actionHref, locale = 'ja', headingLevel = 3 } = Astro.props;
 const localizedActionHref = actionHref?.startsWith('/') ? localizePath(locale, actionHref) : actionHref;
 ---
 
 <section class="section" id={sectionId}>
 	{showHeader && <SectionHeader title={title} actionHref={localizedActionHref} />}
-	<ProjectCardGrid type="development" items={entries} locale={locale} />
+	<ProjectCardGrid type="development" items={entries} locale={locale} headingLevel={headingLevel} />
 </section>

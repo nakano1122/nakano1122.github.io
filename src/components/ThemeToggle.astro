@@ -24,7 +24,7 @@ const toggleLabel = locale === 'ja' ? 'テーマを切り替える' : 'Toggle th
 </button>
 
 <script>
-	import { initTheme, toggleTheme } from '../../hooks/useTheme';
+	import { initTheme, toggleTheme } from '../lib/theme';
 
 	function setupThemeToggle() {
 		const toggle = document.querySelector('.theme-toggle');

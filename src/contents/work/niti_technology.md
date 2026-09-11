@@ -8,6 +8,9 @@ website: https://nititech.jp/
 position:
   ja: ソフトウェアエンジニア（業務委託）
   en: Software Engineer (Contractor)
+summary:
+  ja: 受託開発において、フロントエンドとバックエンドの開発を担当しました。
+  en: Worked on both frontend and backend development for client projects.
 articles:
   - date: 2026-05-14
     title: LLMに意図を伝える技術 | DDDでコーディングエージェントの選択肢を限定する

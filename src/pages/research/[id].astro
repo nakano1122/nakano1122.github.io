@@ -1,5 +1,5 @@
 ---
-import { loadResearch } from '@/application';
+import { loadResearch } from '@/lib/content';
 
 export async function getStaticPaths() {
 	const researches = await loadResearch();

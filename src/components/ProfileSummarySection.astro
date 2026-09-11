@@ -2,7 +2,7 @@
 /**
  * TOP 用プロフィール概要セクション
  */
-import type { Development, Profile, Research } from '@/domain';
+import type { Development, Profile, Research } from '@/lib/content';
 import { localizePath, type Locale } from '@/i18n/routing';
 
 export interface Props {
@@ -30,7 +30,7 @@ const activityItems = [
 		type: 'development',
 		href: localizePath(locale, `/development/${development.id}`),
 		external: false,
-		labelJa: '開発経験',
+		labelJa: 'アプリ開発',
 		labelEn: 'Development',
 		title: development.name,
 		description: development.title,
@@ -40,7 +40,7 @@ const activityItems = [
 
 <section class="profile-summary" aria-labelledby="profile-summary-title">
 	<div class="profile-copy">
-		<p class="eyebrow">Profile</p>
+		<p class="eyebrow">Policy</p>
 		<h2 id="profile-summary-title" class="profile-title">
 			<span class="lang-ja">{profile.headline.ja}</span>
 			<span class="lang-en">{profile.headline.en}</span>
@@ -49,17 +49,6 @@ const activityItems = [
 			<span class="lang-ja">{profile.bio.ja}</span>
 			<span class="lang-en">{profile.bio.en}</span>
 		</p>
-		<div class="profile-actions">
-			<a class="primary-link" href={localizePath(locale, '/academic')}>
-				<span class="lang-ja">大学・大学院での成果を見る</span>
-				<span class="lang-en">Explore academic work</span>
-				<span aria-hidden="true">→</span>
-			</a>
-			<a class="secondary-link" href={localizePath(locale, '/profile')}>
-				<span class="lang-ja">プロフィールを見る</span>
-				<span class="lang-en">View profile</span>
-			</a>
-		</div>
 	</div>
 
 	<div class="profile-panel">
@@ -159,49 +148,6 @@ const activityItems = [
 		word-break: break-word;
 	}
 
-	.profile-actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-md);
-		margin-top: var(--space-sm);
-	}
-
-	.primary-link,
-	.secondary-link {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-xs);
-		font-size: 0.9rem;
-		font-weight: 600;
-		min-height: 40px;
-		text-decoration: none;
-		transition: color var(--transition-base), background var(--transition-base), border-color var(--transition-base);
-	}
-
-	.primary-link {
-		padding: 0.65rem 0.95rem;
-		border: 1px solid var(--color-text);
-		background: var(--color-text);
-		color: var(--color-bg);
-		border-radius: 6px;
-	}
-
-	.primary-link:hover {
-		background: var(--color-text-secondary);
-		border-color: var(--color-text-secondary);
-	}
-
-	.secondary-link {
-		color: var(--color-text-secondary);
-	}
-
-	.secondary-link:hover {
-		color: var(--color-text);
-	}
-
-	.primary-link:focus-visible,
-	.secondary-link:focus-visible,
 	.work-item:focus-visible {
 		outline: 2px solid var(--color-accent);
 		outline-offset: 4px;

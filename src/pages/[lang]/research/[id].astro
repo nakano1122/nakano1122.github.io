@@ -1,6 +1,6 @@
 ---
-import ProjectDetailLayout from '@/components/layouts/ProjectDetailLayout.astro';
-import { loadResearch, loadResearchById, loadPapersByResearchId } from '@/application';
+import ProjectDetailLayout from '@/components/ProjectDetailLayout.astro';
+import { loadResearch, loadResearchById, loadPapersByResearchId } from '@/lib/content';
 import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
 
 export async function getStaticPaths() {
@@ -40,8 +40,8 @@ const description = {
 	description={description}
 	backLink={{
 		href: localizePath(locale, '/academic'),
-		labelJa: '大学・大学院に戻る',
-		labelEn: 'Back to Academic',
+		labelJa: '学内の活動に戻る',
+		labelEn: 'Back to Academic Activities',
 	}}
 	projectTitle={research.title}
 	summary={research.summary}

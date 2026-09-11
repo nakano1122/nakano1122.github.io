@@ -1,9 +1,9 @@
 ---
-import ThemeToggle from '@/components/ui/ThemeToggle.astro';
-import LanguageToggle from '@/components/ui/LanguageToggle.astro';
-import BackToNav from '@/components/ui/BackToNav.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import LanguageToggle from './LanguageToggle.astro';
+import BackToNav from './BackToNav.astro';
 import { localizePath, type Locale } from '@/i18n/routing';
-import type { BilingualText } from '@/types';
+import type { BilingualText } from '@/lib/content';
 
 export interface Props {
 	title?: string | BilingualText;
@@ -133,9 +133,15 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		</a>
 		<header class="site-header">
 			<div class="site-header__inner" style={`--site-header-max-width: ${headerMaxWidth}`}>
-				<div class="site-header__back">
-					{backLink && <BackToNav href={backLink.href} labelJa={backLink.labelJa} labelEn={backLink.labelEn} />}
-				</div>
+				<a class="site-identity" href={localizePath(locale)} aria-label={locale === 'ja' ? '中野暁登のポートフォリオ トップ' : 'Akito Nakano portfolio home'}>
+					<span>Akito Nakano</span><small>Portfolio</small>
+				</a>
+				<nav class="site-navigation" aria-label={locale === 'ja' ? '主要ページ' : 'Primary pages'}>
+					<a href={localizePath(locale, '/academic')}><span class="lang-ja">大学</span><span class="lang-en">Academic activities</span></a>
+					<a href={`${localizePath(locale)}#outside-activities`}><span class="lang-ja">業務</span><span class="lang-en">Activities outside university</span></a>
+					<a href={`${localizePath(locale)}#outside-activities`}><span class="lang-ja">ハッカソン</span><span class="lang-en">Activities outside university</span></a>
+				</nav>
+				{backLink && <div class="site-header__back"><BackToNav href={backLink.href} labelJa={backLink.labelJa} labelEn={backLink.labelEn} /></div>}
 				<div class="site-header__controls">
 					<LanguageToggle locale={locale} alternateHref={alternateHref} />
 					<ThemeToggle locale={locale} />
@@ -248,7 +254,6 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 		font-weight: 400;
-		padding-top: 5.5rem;
 		transition: background-color var(--transition-base), color var(--transition-base);
 	}
 
@@ -323,24 +328,58 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 	}
 
 	.site-header {
-		position: fixed;
-		top: 0;
-		right: 0;
-		left: 0;
-		z-index: 100;
 		width: 100%;
 		background: var(--color-bg);
+		border-bottom: 1px solid var(--color-border);
 	}
 
 	.site-header__inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-xs);
+		gap: var(--space-md);
 		max-width: var(--site-header-max-width);
 		margin-inline: auto;
 		padding: var(--space-lg) var(--space-xl);
 	}
+
+	.site-identity {
+		display: inline-flex;
+		flex: 0 0 auto;
+		flex-direction: column;
+		font-size: 0.88rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+	}
+
+	.site-identity small {
+		margin-top: 0.15rem;
+		color: var(--color-text-muted);
+		font-size: 0.62rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.site-navigation {
+		display: flex;
+		min-width: 0;
+		gap: var(--space-lg);
+		margin-left: auto;
+		overflow-x: auto;
+		white-space: nowrap;
+	}
+
+	.site-navigation a {
+		color: var(--color-text-secondary);
+		font-size: 0.8rem;
+		font-weight: 500;
+		transition: color var(--transition-fast);
+	}
+
+	.site-navigation a:hover { color: var(--color-text); }
+	.site-navigation a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
 	.site-header__back {
 		min-width: 0;
@@ -354,12 +393,40 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 	}
 
 	@media (max-width: 768px) {
-		body {
-			padding-top: 4.5rem;
-		}
-
 		.site-header__inner {
+			flex-wrap: wrap;
 			padding: var(--space-md) var(--space-lg);
 		}
+
+		.site-navigation {
+			order: 4;
+			width: 100%;
+			gap: var(--space-md);
+			padding-top: var(--space-xs);
+		}
+
+		.site-header__back { margin-left: auto; }
+	}
+
+	@media (max-width: 360px) {
+		.site-header__inner { gap: var(--space-sm); }
+
+		.site-header__back .back-link {
+			width: 40px;
+			padding: 0;
+			font-size: 0;
+			justify-content: center;
+		}
+
+		.site-header__back .back-link::before {
+			content: '←';
+			font-size: 1rem;
+		}
+
+		.site-navigation {
+			gap: var(--space-sm);
+		}
+
+		.site-navigation a { font-size: 0.75rem; }
 	}
 </style>

@@ -136,6 +136,7 @@ const work = defineCollection({
 		endDate: z.coerce.date().optional(),
 		website: z.string().optional(),
 		position: z.object({ ja: z.string(), en: z.string() }),
+		summary: z.object({ ja: z.string(), en: z.string() }),
 		articles: z
 			.array(
 				z.object({

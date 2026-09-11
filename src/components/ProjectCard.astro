@@ -3,7 +3,7 @@
  * プロジェクトカードコンポーネント
  * Research と Development で共通利用
  */
-import type { BilingualText } from '@/types';
+import type { BilingualText } from '@/lib/content';
 
 export interface Props {
   href: string;
@@ -13,9 +13,10 @@ export interface Props {
   collaborator?: BilingualText;
   summary?: BilingualText;
   cta?: BilingualText;
+  headingLevel?: 3 | 4;
 }
 
-const { href, image, title, label, collaborator, summary, cta } = Astro.props;
+const { href, image, title, label, collaborator, summary, cta, headingLevel = 3 } = Astro.props;
 ---
 
 <a class="card" href={href}>
@@ -44,10 +45,17 @@ const { href, image, title, label, collaborator, summary, cta } = Astro.props;
         </span>
       </span>
     )}
-    <h3 class="card-title">
-      <span class="lang-ja">{title.ja}</span>
-      <span class="lang-en">{title.en || title.ja}</span>
-    </h3>
+    {headingLevel === 4 ? (
+      <h4 class="card-title">
+        <span class="lang-ja">{title.ja}</span>
+        <span class="lang-en">{title.en || title.ja}</span>
+      </h4>
+    ) : (
+      <h3 class="card-title">
+        <span class="lang-ja">{title.ja}</span>
+        <span class="lang-en">{title.en || title.ja}</span>
+      </h3>
+    )}
     {summary && (
       <p class="card-summary">
         <span class="lang-ja">{summary.ja}</span>

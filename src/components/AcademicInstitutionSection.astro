@@ -1,0 +1,115 @@
+---
+import type { Award, Development, Education, Research, Talk } from '@/lib/content';
+import { formatYearMonth } from '@/lib/content';
+import type { Locale } from '@/i18n/routing';
+import ResearchSection from './ResearchSection.astro';
+import DevelopmentSection from './DevelopmentSection.astro';
+import TalksSection from './TalksSection.astro';
+import AwardsListSection from './AwardsListSection.astro';
+
+export interface Props {
+	education: Education;
+	research: Research[];
+	development: Development[];
+	talks: Talk[];
+	awards: Award[];
+	locale: Locale;
+	order: number;
+}
+
+const { education, research, development, talks, awards, locale, order } = Astro.props;
+const period = {
+	ja: `${formatYearMonth(education.period.startDate)} - ${education.period.endDate ? formatYearMonth(education.period.endDate) : '現在'}`,
+	en: `${formatYearMonth(education.period.startDate)} - ${education.period.endDate ? formatYearMonth(education.period.endDate) : 'Present'}`,
+};
+const hasActivities = research.length + development.length + talks.length + awards.length > 0;
+---
+
+<section class="institution" aria-labelledby={`${education.id}-title`} data-order={String(order).padStart(2, '0')}>
+	<header class="institution-header">
+		<h2 id={`${education.id}-title`}><span class="lang-ja">{education.institution.ja}</span><span class="lang-en">{education.institution.en || education.institution.ja}</span></h2>
+		<dl class="institution-meta">
+			<div><dt><span class="lang-ja">在籍期間</span><span class="lang-en">Period</span></dt><dd><span class="lang-ja">{period.ja}</span><span class="lang-en">{period.en}</span></dd></div>
+			{education.laboratory && <div><dt><span class="lang-ja">所属</span><span class="lang-en">Laboratory</span></dt><dd><span class="lang-ja">{education.laboratory.name.ja}</span><span class="lang-en">{education.laboratory.name.en || education.laboratory.name.ja}</span></dd></div>}
+		</dl>
+	</header>
+
+	{hasActivities && <div class="institution-activities">
+		{research.length > 0 && <div class="activity-group"><h3><span class="lang-ja">研究</span><span class="lang-en">Research</span></h3><ResearchSection entries={research} showHeader={false} sectionId={`${education.id}-research`} locale={locale} headingLevel={4} /></div>}
+		{development.length > 0 && <div class="activity-group"><h3><span class="lang-ja">開発</span><span class="lang-en">Development</span></h3><DevelopmentSection entries={development} showHeader={false} sectionId={`${education.id}-development`} locale={locale} headingLevel={4} /></div>}
+		{talks.length > 0 && <div class="activity-group"><h3><span class="lang-ja">発表</span><span class="lang-en">Presentations</span></h3><TalksSection talks={talks} showHeader={false} sectionId={`${education.id}-talks`} /></div>}
+		{awards.length > 0 && <div class="activity-group"><h3><span class="lang-ja">受賞</span><span class="lang-en">Awards</span></h3><AwardsListSection awards={awards} showHeader={false} sectionId={`${education.id}-awards`} /></div>}
+	</div>}
+</section>
+
+<style>
+	.institution {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(15rem, 0.62fr) minmax(0, 1.38fr);
+		gap: clamp(var(--space-2xl), 6vw, var(--space-4xl));
+		padding: clamp(var(--space-2xl), 5vw, var(--space-4xl));
+		overflow: hidden;
+		background: var(--color-bg-elevated);
+		border: 1px solid var(--color-border);
+		border-radius: 1.25rem;
+		box-shadow: 0 1rem 3rem var(--color-accent-soft);
+	}
+
+	.institution::before {
+		position: absolute;
+		top: clamp(var(--space-xl), 4vw, var(--space-3xl));
+		right: clamp(var(--space-xl), 4vw, var(--space-3xl));
+		color: var(--color-accent-soft);
+		content: attr(data-order);
+		font-family: var(--font-display);
+		font-size: clamp(4rem, 10vw, 7rem);
+		font-weight: 700;
+		line-height: 1;
+		pointer-events: none;
+	}
+
+	.institution-header { position: relative; z-index: 1; align-self: start; }
+	.institution-index {
+		margin-bottom: var(--space-lg);
+		color: var(--color-text-muted);
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+	.institution h2 { max-width: 20rem; font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.5; letter-spacing: -0.02em; }
+	.institution-meta { display: grid; gap: var(--space-lg); margin-top: var(--space-2xl); }
+	.institution-meta div { display: grid; gap: var(--space-xs); }
+	.institution-meta dt { color: var(--color-text-muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; }
+	.institution-meta dd { color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6; }
+	.institution-activities { position: relative; z-index: 1; display: grid; gap: var(--space-2xl); min-width: 0; }
+	.activity-group { padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
+	.activity-group h3 { display: inline-flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-lg); padding: 0.25rem 0.6rem; color: var(--color-text-secondary); background: var(--color-bg-subtle); border-radius: 999px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+	.activity-group h3::before { width: 0.35rem; height: 0.35rem; background: var(--color-text-muted); border-radius: 50%; content: ''; }
+	.activity-group :global(.section) { margin-bottom: 0; }
+	.activity-group :global(.card) { background: var(--color-bg); border-radius: 0.75rem; }
+
+	@media (min-width: 769px) {
+		.institution-header { position: sticky; top: var(--space-xl); }
+	}
+
+	@media (max-width: 768px) {
+		.institution {
+			grid-template-columns: 1fr;
+			gap: var(--space-xl);
+			margin-inline: calc(-1 * var(--space-lg));
+			padding: var(--space-2xl) var(--space-lg);
+			border-inline: 0;
+			border-radius: 0;
+			box-shadow: none;
+		}
+		.institution::before { top: var(--space-lg); right: var(--space-lg); font-size: 4.5rem; }
+		.institution h2 { max-width: calc(100% - 3.5rem); font-size: 1.45rem; }
+		.institution-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-xl); }
+		.institution-meta dd { font-size: 0.8rem; }
+		.institution-activities { gap: var(--space-xl); }
+		.activity-group { padding-top: var(--space-md); }
+		.activity-group :global(.card) { border-radius: 0.5rem; }
+	}
+</style>

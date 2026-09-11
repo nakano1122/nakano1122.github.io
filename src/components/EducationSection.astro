@@ -2,14 +2,13 @@
 /**
  * 学歴セクションコンポーネント
  */
-import type { Education } from '@/domain';
-import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
-import { formatYearMonth } from '@/infrastructure/formatters/date';
+import type { Education } from '@/lib/content';
+import { formatYearMonth } from '@/lib/content';
 import { Icon } from 'astro-icon/components';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
+import SectionHeader from './SectionHeader.astro';
 
 export interface Props {
-	entries: { education: Education; Content: AstroComponentFactory }[];
+	entries: Education[];
 }
 
 const { entries } = Astro.props;
@@ -26,7 +25,7 @@ function formatPeriod(startDate: Date, endDate?: Date): { ja: string; en: string
 	<SectionHeader title={{ ja: '学歴', en: 'Education' }} />
 
 	<div class="timeline">
-		{entries.map(({ education: edu }) => {
+		{entries.map((edu) => {
 			const period = formatPeriod(edu.period.startDate, edu.period.endDate);
 			const lab = edu.laboratory;
 			const url = lab?.website || '';

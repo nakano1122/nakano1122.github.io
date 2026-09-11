@@ -4,8 +4,7 @@
  * Research と Development で共有
  */
 import Layout from './Layout.astro';
-import NavigationModal from '@/components/ui/NavigationModal.astro';
-import type { BilingualText } from '@/types';
+import type { BilingualText } from '@/lib/content';
 import type { Locale } from '@/i18n/routing';
 
 export interface Props {
@@ -161,7 +160,6 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 			<slot name="extra" />
 		</article>
 
-		<NavigationModal locale={locale} />
 	</main>
 </Layout>
 

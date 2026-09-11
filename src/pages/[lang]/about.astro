@@ -6,9 +6,6 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.lang;
-if (!isLocale(locale)) {
-	return Astro.redirect('/ja/profile', 302);
-}
-
-return Astro.redirect(locale === 'en' ? '/en/profile' : '/ja/profile', 301);
+if (!isLocale(locale)) return Astro.redirect('/', 302);
+return Astro.redirect(locale === 'en' ? '/en' : '/', 301);
 ---

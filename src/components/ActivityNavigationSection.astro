@@ -1,0 +1,54 @@
+---
+import { localizePath, type Locale } from '@/i18n/routing';
+
+export interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="activity-navigation" aria-labelledby="activity-navigation-title">
+	<header>
+		<p class="eyebrow">Explore</p>
+	</header>
+
+	<div class="activity-groups">
+		<section class="activity-group" aria-labelledby="academic-activities-title">
+			<a class="activity-card" href={localizePath(locale, '/academic')}>
+				<strong><span class="lang-ja">学内の活動（研究・開発）</span><span class="lang-en">Research, development, presentations, and awards</span></strong>
+				<span class="card-action"><span class="lang-ja">詳しく見る</span><span class="lang-en">Explore</span> <span aria-hidden="true">→</span></span>
+			</a>
+		</section>
+
+		<section class="activity-group" id="outside-activities" aria-labelledby="outside-activities-title">
+			<div class="activity-cards">
+				<a class="activity-card" href={localizePath(locale, '/work')}>
+					<strong><span class="lang-ja">業務</span><span class="lang-en">Software and machine-learning development</span></strong>
+					<span class="card-action"><span class="lang-ja">詳しく見る</span><span class="lang-en">Explore</span> <span aria-hidden="true">→</span></span>
+				</a>
+				<a class="activity-card" href={localizePath(locale, '/projects')}>
+					<strong><span class="lang-ja">ハッカソン</span><span class="lang-en">Independent development work</span></strong>
+					<span class="card-action"><span class="lang-ja">詳しく見る</span><span class="lang-en">Explore</span> <span aria-hidden="true">→</span></span>
+				</a>
+			</div>
+		</section>
+	</div>
+</section>
+
+<style>
+	.activity-navigation { padding-top: var(--space-2xl); border-top: 1px solid var(--color-border); }
+	.activity-navigation > header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+	.eyebrow { color: var(--color-text-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+	.activity-navigation h2 { font-size: 1.3rem; }
+	.activity-groups { display: grid; gap: var(--space-2xl); }
+	.activity-group h3 { margin-bottom: var(--space-md); color: var(--color-text-secondary); font-size: 0.9rem; }
+	.activity-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+	.activity-card { display: grid; align-content: start; gap: var(--space-md); min-height: 10rem; padding: var(--space-xl); background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: 0.75rem; transition: border-color var(--transition-fast), transform var(--transition-fast); }
+	.activity-card:hover { border-color: var(--color-text-muted); transform: translateY(-2px); }
+	.activity-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+	.card-label { color: var(--color-text-muted); font-size: 0.75rem; font-weight: 600; }
+	.activity-card strong { max-width: 24rem; font-size: 1.1rem; line-height: 1.5; }
+	.card-action { margin-top: auto; color: var(--color-text-secondary); font-size: 0.8rem; font-weight: 600; }
+	@media (max-width: 768px) { .activity-navigation { padding-top: var(--space-xl); } .activity-navigation > header { display: grid; gap: var(--space-xs); } .activity-cards { grid-template-columns: 1fr; } .activity-card { min-height: 0; padding: var(--space-lg); } }
+</style>

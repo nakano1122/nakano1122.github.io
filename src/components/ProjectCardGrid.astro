@@ -3,18 +3,18 @@
  * プロジェクトカードグリッドコンポーネント
  * Research と Development の両方で使用
  */
-import type { Research, Development } from '@/domain';
+import type { Research, Development, BilingualText } from '@/lib/content';
 import { localizePath, type Locale } from '@/i18n/routing';
-import type { BilingualText } from '@/types';
 import ProjectCard from './ProjectCard.astro';
 
 export interface Props {
 	type: 'research' | 'development';
 	items: Research[] | Development[];
 	locale?: Locale;
+	headingLevel?: 3 | 4;
 }
 
-const { type, items, locale = 'ja' } = Astro.props;
+const { type, items, locale = 'ja', headingLevel = 3 } = Astro.props;
 
 const researchCollaborators: Record<string, BilingualText> = {
 	'personalized-search': {
@@ -41,6 +41,7 @@ const researchCollaborators: Record<string, BilingualText> = {
 			collaborator={researchCollaborators[research.id]}
 			summary={research.summary}
 			cta={{ ja: '研究内容を見る', en: 'Read research' }}
+			headingLevel={headingLevel}
 		/>
 	))}
 	{type === 'development' && (items as Development[]).map((dev) => (
@@ -50,6 +51,7 @@ const researchCollaborators: Record<string, BilingualText> = {
 			title={dev.title}
 			label={dev.name}
 			cta={{ ja: '開発詳細を見る', en: 'View development' }}
+			headingLevel={headingLevel}
 		/>
 	))}
 </div>

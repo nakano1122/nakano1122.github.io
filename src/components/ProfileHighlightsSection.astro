@@ -1,0 +1,57 @@
+---
+import type { Profile } from '@/lib/content';
+import { formatYearMonth } from '@/lib/content';
+
+export interface Props {
+	profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section class="highlights" aria-label="Profile highlights">
+	<section class="highlight-list" aria-labelledby="recognitions-title">
+		<h2 id="recognitions-title"><span class="lang-ja">表彰</span><span class="lang-en">Recognition</span></h2>
+		<div class="list-items">
+			{profile.recognitions.map((recognition) => recognition.links?.[0] ? (
+				<a class="list-item" href={recognition.links[0]} target="_blank" rel="noopener noreferrer">
+					<span class="item-date">{formatYearMonth(recognition.date)}</span>
+					<span class="item-copy"><strong><span class="lang-ja">{recognition.title.ja}</span><span class="lang-en">{recognition.title.en}</span></strong><span><span class="lang-ja">{recognition.summary.ja}</span><span class="lang-en">{recognition.summary.en}</span></span></span>
+					<span aria-hidden="true">↗</span>
+				</a>
+			) : (
+				<div class="list-item">
+					<span class="item-date">{formatYearMonth(recognition.date)}</span>
+					<span class="item-copy"><strong><span class="lang-ja">{recognition.title.ja}</span><span class="lang-en">{recognition.title.en}</span></strong><span><span class="lang-ja">{recognition.summary.ja}</span><span class="lang-en">{recognition.summary.en}</span></span></span>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="highlight-list" aria-labelledby="certifications-title">
+		<h2 id="certifications-title"><span class="lang-ja">資格</span><span class="lang-en">Certifications</span></h2>
+		<div class="list-items">
+			{profile.certifications.map((certification) => (
+				<div class="list-item">
+					<span class="item-date">{formatYearMonth(certification.date)}</span>
+					<span class="item-copy"><strong><span class="lang-ja">{certification.name.ja}</span><span class="lang-en">{certification.name.en || certification.name.ja}</span></strong></span>
+				</div>
+			))}
+		</div>
+	</section>
+</section>
+
+<style>
+	.highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl); margin-bottom: var(--space-4xl); }
+	.highlight-list h2 { margin-bottom: var(--space-lg); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-border); font-size: 1.15rem; }
+	.list-items { display: grid; }
+	.list-item { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: var(--space-sm); align-items: start; padding: var(--space-md) 0; border-bottom: 1px solid var(--color-border); }
+	a.list-item { transition: color var(--transition-fast); }
+	a.list-item:hover { color: var(--color-text-secondary); }
+	a.list-item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+	.item-date { color: var(--color-text-muted); font-size: 0.75rem; line-height: 1.7; }
+	.item-copy { display: grid; gap: 0.1rem; min-width: 0; color: var(--color-text-secondary); font-size: 0.82rem; line-height: 1.6; }
+	.item-copy strong { color: var(--color-text); font-size: 0.9rem; font-weight: 600; }
+	.list-item > [aria-hidden] { color: var(--color-text-muted); font-size: 0.8rem; }
+	@media (max-width: 768px) { .highlights { grid-template-columns: 1fr; gap: var(--space-2xl); margin-bottom: var(--space-3xl); } }
+</style>

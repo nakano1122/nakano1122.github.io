@@ -6,7 +6,7 @@
 import { loadAllBlogArticles } from '@/application';
 import type { BlogArticle } from '@/domain';
 import { formatYearMonthDay } from '@/infrastructure/formatters/date';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
 
 const articles: BlogArticle[] = await loadAllBlogArticles();
 

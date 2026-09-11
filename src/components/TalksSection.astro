@@ -2,20 +2,22 @@
 /**
  * 登壇セクションコンポーネント
  */
-import type { Talk } from '@/domain';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
+import type { Talk } from '@/lib/content';
+import SectionHeader from './SectionHeader.astro';
 import { Icon } from 'astro-icon/components';
-import { formatYearMonth } from '@/infrastructure/formatters/date';
+import { formatYearMonth } from '@/lib/content';
 
 export interface Props {
 	talks: Talk[];
+	showHeader?: boolean;
+	sectionId?: string;
 }
 
-const { talks } = Astro.props;
+const { talks, showHeader = true, sectionId = 'talks' } = Astro.props;
 ---
 
-<section class="section" id="talks">
-	<SectionHeader title={{ ja: '登壇', en: 'Talks' }} />
+<section class="section" id={sectionId}>
+	{showHeader && <SectionHeader title={{ ja: '登壇', en: 'Talks' }} />}
 	<div class="talks-list">
 		{talks.map((talk) => (
 			<a href={talk.url} target="_blank" rel="noopener noreferrer" class="talk-item">

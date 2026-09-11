@@ -1,5 +1,5 @@
 ---
-import { loadDevelopment } from '@/application';
+import { loadDevelopment } from '@/lib/content';
 
 export async function getStaticPaths() {
 	const developments = await loadDevelopment();

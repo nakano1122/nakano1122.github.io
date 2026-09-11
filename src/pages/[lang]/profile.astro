@@ -1,9 +1,5 @@
 ---
-import Layout from '@/components/layouts/Layout.astro';
-import NavigationModal from '@/components/ui/NavigationModal.astro';
-import CertificationsSection from '@/components/sections/CertificationsSection.astro';
-import { loadProfile } from '@/application';
-import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+import { isLocale, locales } from '@/i18n/routing';
 
 export function getStaticPaths() {
 	return locales.map((lang) => ({ params: { lang } }));
@@ -11,60 +7,7 @@ export function getStaticPaths() {
 
 const locale = Astro.params.lang;
 if (!isLocale(locale)) {
-	return Astro.redirect('/ja/profile', 302);
+	return Astro.redirect('/', 302);
 }
 
-const profile = await loadProfile();
----
-
-<Layout
-	locale={locale}
-	alternateHref={alternateLocalePath(locale, Astro.url.pathname)}
-	title={locale === 'en' ? 'Profile | Akito Nakano' : 'プロフィール | 中野暁登'}
-	titleJa="プロフィール | 中野暁登"
-	titleEn="Profile | Akito Nakano"
-	description={locale === 'en' ? 'Profile, affiliation, certifications, and recognition of Akito Nakano.' : '中野暁登のプロフィール、所属、資格、表彰を紹介します。'}
-	descriptionJa="中野暁登のプロフィール、所属、資格、表彰を紹介します。"
-	descriptionEn="Profile, affiliation, certifications, and recognition of Akito Nakano."
-	backLink={{ href: localizePath(locale), labelJa: 'TOP に戻る', labelEn: 'Back to TOP' }}
->
-	<main id="main-content" class="main">
-		<header class="page-header">
-			<p class="eyebrow">Profile</p>
-			<h1><span class="lang-ja">{profile.personalInfo.name.ja}</span><span class="lang-en">{profile.personalInfo.name.en}</span></h1>
-			<p class="affiliation"><span class="lang-ja">{profile.personalInfo.department.ja}</span><span class="lang-en">{profile.personalInfo.department.en}</span></p>
-			<p class="bio"><span class="lang-ja">{profile.bio.ja}</span><span class="lang-en">{profile.bio.en}</span></p>
-		</header>
-
-		{profile.recognitions.length > 0 && (
-			<section class="section" aria-labelledby="recognitions-title">
-				<h2 id="recognitions-title"><span class="lang-ja">表彰</span><span class="lang-en">Recognition</span></h2>
-				{profile.recognitions.map((recognition) => (
-					<article class="recognition">
-						<h3><span class="lang-ja">{recognition.title.ja}</span><span class="lang-en">{recognition.title.en}</span></h3>
-						<p><span class="lang-ja">{recognition.summary.ja}</span><span class="lang-en">{recognition.summary.en}</span></p>
-						{recognition.links?.[0] && <a href={recognition.links[0]} target="_blank" rel="noopener noreferrer"><span class="lang-ja">関連ページを見る</span><span class="lang-en">View related page</span> →</a>}
-					</article>
-				))}
-			</section>
-		)}
-
-		<CertificationsSection entries={profile.certifications} />
-		<NavigationModal locale={locale} />
-	</main>
-</Layout>
-
-<style>
-	.main { max-width: 800px; margin: 0 auto; padding: var(--space-xl) var(--space-xl) var(--space-4xl); }
-	.page-header { padding-bottom: var(--space-3xl); border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-3xl); }
-	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-sm); }
-	h1 { font-size: 2rem; margin-bottom: var(--space-sm); }
-	.affiliation { color: var(--color-text-secondary); margin-bottom: var(--space-lg); }
-	.bio { color: var(--color-text-secondary); line-height: 1.9; }
-	.section h2 { font-size: 1.25rem; margin-bottom: var(--space-lg); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-border); }
-	.recognition { padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-border); }
-	.recognition h3 { font-size: 1rem; margin-bottom: var(--space-xs); }
-	.recognition p { color: var(--color-text-secondary); font-size: .9rem; margin-bottom: var(--space-sm); }
-	.recognition a { font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
-	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } h1 { font-size: 1.7rem; } }
-</style>
+return Astro.redirect(locale === 'en' ? '/en' : '/', 301);
