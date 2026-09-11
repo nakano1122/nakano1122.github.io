@@ -2,11 +2,10 @@
 import Layout from '@/components/Layout.astro';
 import AppDevelopmentProjectsSection from '@/components/AppDevelopmentProjectsSection.astro';
 import { loadDevelopment } from '@/lib/content';
-import { alternateLocalePath, isLocale, locales } from '@/i18n/routing';
+import { alternateLocalePath, locales, type Locale } from '@/i18n/routing';
 
 export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
-const locale = Astro.params.lang;
-if (!isLocale(locale)) return Astro.redirect('/ja/projects', 302);
+const locale = Astro.params.lang as Locale;
 const developments = await loadDevelopment();
 const appProjects = developments.filter((development) => development.area === 'app-development');
 ---
@@ -20,5 +19,4 @@ const appProjects = developments.filter((development) => development.area === 'a
 
 <style>
 	.main { padding-bottom: var(--space-4xl); }
-	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 </style>

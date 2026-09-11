@@ -1,15 +1,14 @@
 ---
 import Layout from '@/components/Layout.astro';
 import AcademicInstitutionSection from '@/components/AcademicInstitutionSection.astro';
-import { loadAwardsByCategory, loadDevelopment, loadEducation, loadResearch, loadTalks } from '@/lib/content';
-import { alternateLocalePath, isLocale, locales } from '@/i18n/routing';
+import { loadAwards, loadDevelopment, loadEducation, loadResearch, loadTalks } from '@/lib/content';
+import { alternateLocalePath, locales, type Locale } from '@/i18n/routing';
 
 export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
-const locale = Astro.params.lang;
-if (!isLocale(locale)) return Astro.redirect('/ja/academic', 302);
+const locale = Astro.params.lang as Locale;
 
 const [educationEntries, researchEntries, developments, talks, awards] = await Promise.all([
-	loadEducation(), loadResearch(), loadDevelopment(), loadTalks(), loadAwardsByCategory('academic'),
+	loadEducation(), loadResearch(), loadDevelopment(), loadTalks(), loadAwards(),
 ]);
 const academicProjects = developments.filter((development) => development.area === 'academic');
 const institutions = educationEntries.map((education) => ({
@@ -30,5 +29,4 @@ const institutions = educationEntries.map((education) => ({
 
 <style>
 	.main { display: grid; gap: var(--space-xl); padding-bottom: var(--space-5xl); }
-	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 </style>

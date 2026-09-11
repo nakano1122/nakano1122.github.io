@@ -6,7 +6,6 @@ summary_ja: "採用担当者の探索履歴を活用し、求職者検索をパ�
 summary_en: "Personalized search for recruiter-led job-seeker discovery, informed by search history"
 image_ja: "/images/research/personalized-search_ja.webp"
 image_en: "/images/research/personalized-search_en.webp"
-status: "ongoing"
 startDate: 2026-04-01
 ---
 

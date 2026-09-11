@@ -1,7 +1,7 @@
 ---
 import ProjectDetailLayout from '@/components/ProjectDetailLayout.astro';
 import { loadDevelopment, loadDevelopmentById } from '@/lib/content';
-import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+import { alternateLocalePath, locales, localizePath, type Locale } from '@/i18n/routing';
 
 export async function getStaticPaths() {
 	const developments = await loadDevelopment();
@@ -10,18 +10,9 @@ export async function getStaticPaths() {
 	})));
 }
 
-const locale = Astro.params.lang;
+const locale = Astro.params.lang as Locale;
 const { id } = Astro.params;
-if (!isLocale(locale)) {
-	return Astro.redirect('/ja/development', 302);
-}
-
-const result = await loadDevelopmentById(id);
-if (!result) {
-	return Astro.redirect(localizePath(locale, '/development'), 302);
-}
-
-const { development, Content } = result;
+const { development, Content } = await loadDevelopmentById(id);
 const parentPath = development.area === 'academic' ? '/academic' : '/projects';
 const parentLabel = development.area === 'academic'
 	? { ja: '学内の活動に戻る', en: 'Back to Academic Activities' }

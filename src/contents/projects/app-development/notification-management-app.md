@@ -13,15 +13,8 @@ repository: "https://github.com/team-all-in/all-in"
 links:
   - "https://x.com/tech_summercamp/status/1835584588443451458"
 awards:
-  - date: 2024-09-16
-    title_ja: "TechSummerCamp2024 最優秀賞"
+  - title_ja: "TechSummerCamp2024 最優秀賞"
     title_en: "Hackathon Grand Prize"
-    summary_ja: "通知一括管理アプリ"
-    summary_en: "Unified notification management app"
-    description_ja: "中上級者向けのハッカソンで、通知一括管理アプリを評価いただき、最優秀賞を受賞しました。"
-    description_en: "Won the Grand Prize at an intermediate-to-advanced level hackathon for our unified notification management app."
-    links:
-      - "https://x.com/tech_summercamp/status/1835584588443451458"
 ---
 
 チームでのソフトウェア開発の実践として、Slack や Discord などの通知を一括管理するアプリを開発しました。

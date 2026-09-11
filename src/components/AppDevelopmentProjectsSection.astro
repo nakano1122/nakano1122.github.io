@@ -5,10 +5,10 @@ import ProjectCard from './ProjectCard.astro';
 
 export interface Props {
 	projects: Development[];
-	locale?: Locale;
+	locale: Locale;
 }
 
-const { projects, locale = 'ja' } = Astro.props;
+const { projects, locale } = Astro.props;
 ---
 
 <section class="projects" aria-label={locale === 'ja' ? 'プロダクト一覧' : 'Products'}>
@@ -19,7 +19,7 @@ const { projects, locale = 'ja' } = Astro.props;
 					href={localizePath(locale, `/development/${project.id}`)}
 				image={project.image}
 				title={project.title}
-				awards={project.awards.map((award) => award.title)}
+				awards={project.awards}
 				cta={{ ja: '開発詳細を見る', en: 'View development' }}
 				headingLevel={3}
 			/>

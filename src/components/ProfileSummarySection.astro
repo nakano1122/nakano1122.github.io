@@ -10,10 +10,10 @@ export interface Props {
 	researchEntries: Research[];
 	developmentEntries: Development[];
 	workEntries: WorkExperience[];
-	locale?: Locale;
+	locale: Locale;
 }
 
-const { profile, researchEntries, developmentEntries, workEntries, locale = 'ja' } = Astro.props;
+const { profile, researchEntries, developmentEntries, workEntries, locale } = Astro.props;
 const currentResearchEntries = researchEntries.filter((research) => !research.period.endDate);
 const currentDevelopmentEntries = developmentEntries.filter((development) => !development.period.endDate);
 const currentWorkEntries = workEntries.filter((work) => !work.period.endDate);
@@ -22,7 +22,6 @@ const activityItems = [
 	...currentResearchEntries.map((research) => ({
 		type: 'research',
 		href: localizePath(locale, `/research/${research.id}`),
-		external: false,
 		labelJa: '研究',
 		labelEn: 'Research',
 		title: research.title,
@@ -31,7 +30,6 @@ const activityItems = [
 	...currentDevelopmentEntries.map((development) => ({
 		type: 'development',
 		href: localizePath(locale, `/development/${development.id}`),
-		external: false,
 		labelJa: 'アプリ開発',
 		labelEn: 'Development',
 		title: development.name,
@@ -40,7 +38,6 @@ const activityItems = [
 	...currentWorkEntries.map((work) => ({
 		type: 'career',
 		href: localizePath(locale, '/work'),
-		external: false,
 		labelJa: '業務',
 		labelEn: 'Work',
 		title: work.company,
@@ -72,8 +69,6 @@ const activityItems = [
 					<a
 						class={`work-item work-item--${item.type}`}
 						href={item.href}
-						target={item.external ? '_blank' : undefined}
-						rel={item.external ? 'noopener noreferrer' : undefined}
 					>
 						<span class="work-kind">
 							<span class="lang-ja">{item.labelJa}</span>
@@ -115,14 +110,6 @@ const activityItems = [
 		flex-direction: column;
 		gap: var(--space-md);
 		min-width: 0;
-	}
-
-	.eyebrow {
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--color-text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
 	}
 
 	.profile-title {

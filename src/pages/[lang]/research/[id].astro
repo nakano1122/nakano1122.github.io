@@ -1,7 +1,7 @@
 ---
 import ProjectDetailLayout from '@/components/ProjectDetailLayout.astro';
 import { loadResearch, loadResearchById, loadPapersByResearchId } from '@/lib/content';
-import { alternateLocalePath, isLocale, locales, localizePath } from '@/i18n/routing';
+import { alternateLocalePath, locales, localizePath, type Locale } from '@/i18n/routing';
 
 export async function getStaticPaths() {
 	const researches = await loadResearch();
@@ -10,18 +10,9 @@ export async function getStaticPaths() {
 	})));
 }
 
-const locale = Astro.params.lang;
+const locale = Astro.params.lang as Locale;
 const { id } = Astro.params;
-if (!isLocale(locale)) {
-	return Astro.redirect('/ja/research', 302);
-}
-
-const result = await loadResearchById(id);
-if (!result) {
-	return Astro.redirect(localizePath(locale, '/research'), 302);
-}
-
-const { research, Content } = result;
+const { research, Content } = await loadResearchById(id);
 const papers = await loadPapersByResearchId(id);
 const title = {
 	ja: `${research.title.ja} | 中野暁登`,

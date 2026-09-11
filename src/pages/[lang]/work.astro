@@ -1,11 +1,10 @@
 ---
 import Layout from '@/components/Layout.astro';
 import { formatYearMonth, loadWork } from '@/lib/content';
-import { alternateLocalePath, isLocale, locales } from '@/i18n/routing';
+import { alternateLocalePath, locales, type Locale } from '@/i18n/routing';
 
 export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
-const locale = Astro.params.lang;
-if (!isLocale(locale)) return Astro.redirect('/ja/work', 302);
+const locale = Astro.params.lang as Locale;
 const works = await loadWork();
 const formatPeriod = (startDate: Date, endDate?: Date) =>
 	`${formatYearMonth(startDate)} - ${endDate ? formatYearMonth(endDate) : locale === 'en' ? 'Present' : '現在'}`;
@@ -23,10 +22,10 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 						{work.website && <a class="company-link" href={work.website} target="_blank" rel="noopener noreferrer"><span class="lang-ja">企業サイト</span><span class="lang-en">Company site</span> <span aria-hidden="true">↗</span></a>}
 					</header>
 					<div class="work-activities">
-						<section class="work-duty" aria-labelledby={`work-${index}-duty`}>
+						<div class="work-duty">
 							<p class="position"><span class="lang-ja">{work.position.ja}</span><span class="lang-en">{work.position.en || work.position.ja}</span></p>
 							<p class="work-summary"><span class="lang-ja">{work.summary.ja}</span><span class="lang-en">{work.summary.en || work.summary.ja}</span></p>
-						</section>
+						</div>
 						{work.articles.length > 0 && <aside class="work-writing" aria-label={locale === 'ja' ? '執筆した記事' : 'Published articles'}>
 							<div class="article-list">
 								{work.articles.map((article) => (
@@ -45,7 +44,6 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 
 <style>
 	.main { padding-bottom: var(--space-5xl); }
-	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 	.work-list { display: grid; gap: var(--space-xl); }
 	.work-chapter { position: relative; display: grid; grid-template-columns: minmax(15rem, .62fr) minmax(0, 1.38fr); gap: clamp(var(--space-xl), 4vw, var(--space-3xl)); padding: clamp(var(--space-xl), 3vw, var(--space-3xl)); overflow: hidden; background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
 	.work-company { position: relative; z-index: 1; align-self: start; }

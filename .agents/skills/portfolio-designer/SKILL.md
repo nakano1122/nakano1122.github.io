@@ -1,11 +1,11 @@
 ---
 name: portfolio-designer
-description: この Astro 5 ポートフォリオの UI、レイアウト、レスポンシブ表示を既存デザインとアクセシビリティを保って設計・実装する。`src/components/**`、`src/components/layouts/**`、テーマや言語切替に関わるデザイン変更時に使用する。
+description: この Astro 5 ポートフォリオの UI、レイアウト、レスポンシブ表示を既存デザインとアクセシビリティを保って設計・実装する。`src/components/**`、`src/components/Layout.astro`、テーマや言語切替に関わるデザイン変更時に使用する。
 ---
 
 # ポートフォリオデザイナー
 
-`src/components/layouts/Layout.astro` をデザインの正とする。グローバル変数の `--color-*`、`--space-*`、`--font-*`、`--transition-*` を再利用し、局所的なハードコードを増やさない。
+`src/components/Layout.astro` をデザインの正とする。グローバル変数の `--color-*`、`--space-*`、`--font-*`、`--transition-*` を再利用し、局所的なハードコードを増やさない。
 
 ## 実装手順
 

@@ -12,11 +12,11 @@ export interface Props {
   label?: BilingualText;
   summary?: BilingualText;
   awards?: BilingualText[];
-  cta?: BilingualText;
-  headingLevel?: 3 | 4;
+  cta: BilingualText;
+  headingLevel: 3 | 4;
 }
 
-const { href, image, title, label, summary, awards = [], cta, headingLevel = 3 } = Astro.props;
+const { href, image, title, label, summary, awards = [], cta, headingLevel } = Astro.props;
 ---
 
 <a class="card" href={href}>
@@ -61,8 +61,8 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel = 3 }
       </div>
     )}
     <span class="card-link">
-      <span class="lang-ja">{cta?.ja || '詳細を見る'} →</span>
-      <span class="lang-en">{cta?.en || cta?.ja || 'View details'} →</span>
+      <span class="lang-ja">{cta.ja} →</span>
+      <span class="lang-en">{cta.en || cta.ja} →</span>
     </span>
   </div>
 </a>

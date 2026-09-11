@@ -10,11 +10,10 @@ import ProjectCard from './ProjectCard.astro';
 export interface Props {
 	type: 'research' | 'development';
 	items: Research[] | Development[];
-	locale?: Locale;
-	headingLevel?: 3 | 4;
+	locale: Locale;
 }
 
-const { type, items, locale = 'ja', headingLevel = 3 } = Astro.props;
+const { type, items, locale } = Astro.props;
 
 ---
 
@@ -26,7 +25,7 @@ const { type, items, locale = 'ja', headingLevel = 3 } = Astro.props;
 			title={research.title}
 			summary={research.summary}
 			cta={{ ja: '研究内容を見る', en: 'Read research' }}
-			headingLevel={headingLevel}
+			headingLevel={4}
 		/>
 	))}
 	{type === 'development' && (items as Development[]).map((dev) => (
@@ -36,7 +35,7 @@ const { type, items, locale = 'ja', headingLevel = 3 } = Astro.props;
 			title={dev.title}
 			label={dev.name}
 			cta={{ ja: '開発詳細を見る', en: 'View development' }}
-			headingLevel={headingLevel}
+			headingLevel={4}
 		/>
 	))}
 </div>

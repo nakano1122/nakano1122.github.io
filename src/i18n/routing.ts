@@ -2,10 +2,6 @@ export const locales = ['ja', 'en'] as const;
 
 export type Locale = (typeof locales)[number];
 
-export function isLocale(value: string | undefined): value is Locale {
-	return locales.includes(value as Locale);
-}
-
 export function getAlternateLocale(locale: Locale): Locale {
 	return locale === 'ja' ? 'en' : 'ja';
 }

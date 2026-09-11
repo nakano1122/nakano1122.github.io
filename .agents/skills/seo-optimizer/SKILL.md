@@ -5,7 +5,7 @@ description: この Astro ポートフォリオの SEO、ページ別メタデ�
 
 # ポートフォリオ SEO 最適化
 
-まず `src/components/layouts/Layout.astro`、各 `src/pages/**/*.astro`、`astro.config.mjs` を確認する。サイトの基準 URL は `https://nakano1122.github.io/` であり、サイトマップは `@astrojs/sitemap` が生成する。
+まず `src/components/Layout.astro`、各 `src/pages/**/*.astro`、`astro.config.mjs` を確認する。サイトの基準 URL は `https://nakano1122.github.io/` であり、サイトマップは `@astrojs/sitemap` が生成する。
 
 SEO の仕様や推奨が変わり得る依頼では、Web 検索で最新情報を確認してから反映する。検索結果の要約だけで判断せず、Google Search Central、W3C、Schema.org、Open Graph など一次情報を優先する。採用した根拠と確認日を最終報告に含める。
 

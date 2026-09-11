@@ -6,7 +6,6 @@ summary_ja: "展示物の意外な共通点から、新たな発見と再訪を�
 summary_en: "Recommendation methods that encourage new discoveries and museum revisits through surprising commonalities between exhibits"
 image_ja: "/images/research/museum-recommend_ja.webp"
 image_en: "/images/research/museum-recommend_en.webp"
-status: "completed"
 startDate: 2025-04-01
 endDate: 2026-03-31
 ---

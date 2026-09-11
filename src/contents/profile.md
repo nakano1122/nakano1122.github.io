@@ -6,9 +6,6 @@ seo:
   description:
     ja: 筑波大学大学院で情報検索・情報推薦を研究する中野暁登のポートフォリオです。研究、アプリ開発、業務経験、受賞歴を紹介します。
     en: Portfolio of Akito Nakano, a graduate student at the University of Tsukuba researching information retrieval and recommendation. It features research, app development, professional experience, and awards.
-  keywords:
-    ja: 中野暁登,ポートフォリオ,筑波大学,情報検索,情報推薦,KASYS,加藤誠
-    en: Akito Nakano,portfolio,University of Tsukuba,information retrieval,recommendation,KASYS,Makoto P. Kato
 avatar: /images/avatars.webp
 profile:
   name:

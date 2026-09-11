@@ -2,23 +2,21 @@
 /**
  * 同一ページの別ロケールへ移動する言語切り替えリンク
  */
-import { localizePath, type Locale } from '@/i18n/routing';
+import type { Locale } from '@/i18n/routing';
 
 export interface Props {
-	locale?: Locale;
-	alternateHref?: string;
+	locale: Locale;
+	alternateHref: string;
 }
 
-const { locale = 'ja', alternateHref } = Astro.props;
-const targetLocale: Locale = locale === 'ja' ? 'en' : 'ja';
-const href = alternateHref ?? localizePath(targetLocale, Astro.url.pathname);
+const { locale, alternateHref } = Astro.props;
 const label = locale === 'ja' ? 'EN: Switch to English' : 'JA: 日本語に切り替える';
 const title = locale === 'ja' ? 'English' : '日本語';
 ---
 
 <a
 	class="lang-toggle"
-	href={href}
+	href={alternateHref}
 	aria-label={label}
 	title={title}
 >
@@ -26,18 +24,12 @@ const title = locale === 'ja' ? 'English' : '日本語';
 </a>
 
 <script>
-	function setupLanguageToggle() {
-		document.querySelectorAll<HTMLAnchorElement>('.lang-toggle:not([data-url-preserved])').forEach((toggle) => {
-			const target = new URL(toggle.href, window.location.origin);
-			target.search = window.location.search;
-			target.hash = window.location.hash;
-			toggle.href = target.toString();
-			toggle.dataset.urlPreserved = 'true';
-		});
-	}
-
-	setupLanguageToggle();
-	document.addEventListener('astro:after-swap', setupLanguageToggle);
+	document.querySelectorAll<HTMLAnchorElement>('.lang-toggle').forEach((toggle) => {
+		const target = new URL(toggle.href, window.location.origin);
+		target.search = window.location.search;
+		target.hash = window.location.hash;
+		toggle.href = target.toString();
+	});
 </script>
 
 <style>

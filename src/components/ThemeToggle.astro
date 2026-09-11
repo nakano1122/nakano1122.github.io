@@ -24,18 +24,12 @@ const toggleLabel = locale === 'ja' ? 'テーマを切り替える' : 'Toggle th
 </button>
 
 <script>
-	import { initTheme, toggleTheme } from '../lib/theme';
-
-	function setupThemeToggle() {
-		const toggle = document.querySelector('.theme-toggle');
-		if (!toggle) return;
-
-		initTheme();
-		toggle.addEventListener('click', toggleTheme);
-	}
-
-	setupThemeToggle();
-	document.addEventListener('astro:after-swap', setupThemeToggle);
+	document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+		const current = document.documentElement.getAttribute('data-theme');
+		const next = current === 'dark' ? 'light' : 'dark';
+		document.documentElement.setAttribute('data-theme', next);
+		localStorage.setItem('theme', next);
+	});
 </script>
 
 <style>

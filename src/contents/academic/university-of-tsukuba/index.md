@@ -7,5 +7,4 @@ affiliation_en: Master's Program in Informatics, Graduate School of Comprehensiv
 laboratory:
   name_ja: 知識獲得システム研究室（KASYS）
   name_en: Knowledge Acquisition System Laboratory (KASYS)
-  siteUrl: https://kasys.slis.tsukuba.ac.jp/
 ---

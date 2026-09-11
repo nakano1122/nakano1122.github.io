@@ -8,5 +8,4 @@ affiliation_en: Faculty of Informatics, Department of Behavioral Informatics
 laboratory:
   name_ja: 莊司研究室
   name_en: Shoji Laboratory
-  siteUrl: https://shoji-lab.github.io/
 ---

@@ -1,14 +1,9 @@
 ---
-import { isLocale, locales } from '@/i18n/routing';
+import { locales } from '@/i18n/routing';
 
 export function getStaticPaths() {
 	return locales.map((lang) => ({ params: { lang } }));
 }
 
-const locale = Astro.params.lang;
-if (!isLocale(locale)) {
-	return Astro.redirect('/ja/academic', 302);
-}
-
-return Astro.redirect(locale === 'en' ? '/en/academic' : '/ja/academic', 301);
+return Astro.redirect(Astro.params.lang === 'en' ? '/en/academic' : '/ja/academic', 301);
 ---

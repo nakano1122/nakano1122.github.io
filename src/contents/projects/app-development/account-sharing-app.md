@@ -13,22 +13,10 @@ repository: "https://github.com/kaitobq/giiku-camp"
 links:
   - "https://x.com/geek_pjt/status/1880901781447901331"
 awards:
-  - date: 2025-02-08
-    title_ja: "技育博2025 企業賞（GMOインターネットグループ・CARTA HOLDINGS）"
+  - title_ja: "技育博2025 企業賞（GMOインターネットグループ・CARTA HOLDINGS）"
     title_en: "Geek Exhibition 2025: Corporate Awards (GMO Internet Group, Inc. / CARTA HOLDINGS, INC.)"
-    summary_ja: "技術系アカウント共有アプリ"
-    summary_en: "Tech account sharing app"
-    description_ja: "成果物の展示を兼ねた技術系イベント、技育博 2025 にて GMO インターネットグループ様と CARTA HOLDINGS 様より企業賞をいただきました。"
-    description_en: "Received corporate awards from GMO Internet Group and CARTA HOLDINGS at an Exhibition of Engineering Projects, a tech event showcasing project outcomes."
-  - date: 2025-01-19
-    title_ja: "技育CAMP2025 vol.20 最優秀賞"
+  - title_ja: "技育CAMP2025 vol.20 最優秀賞"
     title_en: "Hackathon Grand Prize"
-    summary_ja: "エンジニア向けアカウント共有アプリ"
-    summary_en: "Account sharing app for engineers"
-    description_ja: "ハッカソンにて、エンジニア向けのアカウント共有アプリを評価いただき、最優秀賞を受賞しました。"
-    description_en: "Won the Grand Prize at a hackathon for our account sharing app designed for engineers."
-    links:
-      - "https://x.com/geek_pjt/status/1880901781447901331"
 ---
 
 チームでのソフトウェア開発の実践として、すれ違ったユーザのアカウントを検知したり、QR コードで共有可能な iOS アプリを開発しました。

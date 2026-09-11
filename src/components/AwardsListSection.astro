@@ -1,31 +1,21 @@
 ---
-/**
- * 受賞リストセクションコンポーネント（シンプル版）
- */
 import type { Award } from '@/lib/content';
-import SectionHeader from './SectionHeader.astro';
 import { Icon } from 'astro-icon/components';
 
 export interface Props {
 	awards: Award[];
-	actionHref?: string;
-	showHeader?: boolean;
-	sectionId?: string;
+	sectionId: string;
 }
 
-const { awards, actionHref, showHeader = true, sectionId = 'awards' } = Astro.props;
-
-// 日付降順（最新順）にソート
-const sortedAwards = [...awards].sort((a, b) => b.date.getTime() - a.date.getTime());
+const { awards, sectionId } = Astro.props;
 ---
 
 <section class="section" id={sectionId}>
-	{showHeader && <SectionHeader title={{ ja: '受賞', en: 'Awards' }} actionHref={actionHref} />}
 	<div class="award-list">
-		{sortedAwards.map((award) => {
-			const hasLink = award.links && award.links.length > 0;
-			return hasLink ? (
-				<a href={award.links![0]} target="_blank" rel="noopener noreferrer" class="award-item award-link">
+		{awards.map((award) => {
+			const href = award.links?.[0];
+			return href ? (
+				<a href={href} target="_blank" rel="noopener noreferrer" class="award-item award-link">
 					<span class="award-title">
 						<span class="lang-ja">{award.title.ja}</span>
 						<span class="lang-en">{award.title.en || award.title.ja}</span>

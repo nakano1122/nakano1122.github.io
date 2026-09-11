@@ -2,8 +2,7 @@
 import type { Award, Development, Education, Research, Talk } from '@/lib/content';
 import { formatYearMonth } from '@/lib/content';
 import type { Locale } from '@/i18n/routing';
-import ResearchSection from './ResearchSection.astro';
-import DevelopmentSection from './DevelopmentSection.astro';
+import ProjectCardGrid from './ProjectCardGrid.astro';
 import TalksSection from './TalksSection.astro';
 import AwardsListSection from './AwardsListSection.astro';
 
@@ -35,10 +34,10 @@ const hasActivities = research.length + development.length + talks.length + awar
 	</header>
 
 	{hasActivities && <div class="institution-activities">
-		{research.length > 0 && <div class="activity-group" role="group" aria-label={locale === 'ja' ? '研究' : 'Research'}><ResearchSection entries={research} showHeader={false} sectionId={`${education.id}-research`} locale={locale} headingLevel={4} /></div>}
-		{development.length > 0 && <div class="activity-group"><h3><span class="lang-ja">開発</span><span class="lang-en">Development</span></h3><DevelopmentSection entries={development} showHeader={false} sectionId={`${education.id}-development`} locale={locale} headingLevel={4} /></div>}
-		{talks.length > 0 && <div class="activity-group" role="group" aria-label={locale === 'ja' ? '発表' : 'Presentations'}><TalksSection talks={talks} showHeader={false} sectionId={`${education.id}-talks`} /></div>}
-		{awards.length > 0 && <div class="activity-group"><h3><span class="lang-ja">受賞</span><span class="lang-en">Awards</span></h3><AwardsListSection awards={awards} showHeader={false} sectionId={`${education.id}-awards`} /></div>}
+		{research.length > 0 && <div class="activity-group" role="group" aria-label={locale === 'ja' ? '研究' : 'Research'}><section class="section" id={`${education.id}-research`}><ProjectCardGrid type="research" items={research} locale={locale} /></section></div>}
+		{development.length > 0 && <div class="activity-group"><h3><span class="lang-ja">開発</span><span class="lang-en">Development</span></h3><section class="section" id={`${education.id}-development`}><ProjectCardGrid type="development" items={development} locale={locale} /></section></div>}
+		{talks.length > 0 && <div class="activity-group" role="group" aria-label={locale === 'ja' ? '発表' : 'Presentations'}><TalksSection talks={talks} sectionId={`${education.id}-talks`} /></div>}
+		{awards.length > 0 && <div class="activity-group"><h3><span class="lang-ja">受賞</span><span class="lang-en">Awards</span></h3><AwardsListSection awards={awards} sectionId={`${education.id}-awards`} /></div>}
 	</div>}
 </section>
 

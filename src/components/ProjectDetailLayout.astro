@@ -9,10 +9,10 @@ import type { BilingualText } from '@/lib/content';
 import type { Locale } from '@/i18n/routing';
 
 export interface Props {
-	title: BilingualText | string;
-	description: BilingualText | string;
-	locale?: Locale;
-	alternateHref?: string;
+	title: BilingualText;
+	description: BilingualText;
+	locale: Locale;
+	alternateHref: string;
 	backLink: {
 		href: string;
 		labelJa: string;
@@ -22,7 +22,7 @@ export interface Props {
 	projectTitle: BilingualText;
 	summary?: BilingualText;
 	image?: BilingualText;
-	period?: {
+	period: {
 		startDate: Date;
 		endDate?: Date;
 	};
@@ -33,7 +33,7 @@ export interface Props {
 const {
 	title,
 	description,
-	locale = 'ja',
+	locale,
 	alternateHref,
 	backLink,
 	label,
@@ -45,10 +45,8 @@ const {
 	links,
 } = Astro.props;
 
-const localizedText = (value: BilingualText | string, targetLocale: Locale) => {
-	if (typeof value === 'string') return value;
-	return targetLocale === 'en' ? value.en || value.ja : value.ja;
-};
+const localizedText = (value: BilingualText, targetLocale: Locale) =>
+	targetLocale === 'en' ? value.en || value.ja : value.ja;
 
 const titleJa = localizedText(title, 'ja');
 const titleEn = localizedText(title, 'en');
@@ -93,12 +91,10 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 							<span class="lang-en">{label.en || label.ja}</span>
 						</span>
 					)}
-					{period && (
-						<span class="period">
-							<span class="lang-ja">{formatPeriod(period.startDate, period.endDate)}</span>
-							<span class="lang-en">{formatPeriodEn(period.startDate, period.endDate)}</span>
-						</span>
-					)}
+					<span class="period">
+						<span class="lang-ja">{formatPeriod(period.startDate, period.endDate)}</span>
+						<span class="lang-en">{formatPeriodEn(period.startDate, period.endDate)}</span>
+					</span>
 				</div>
 				<h1 class="project-title">
 					<span class="lang-ja">{projectTitle.ja}</span>

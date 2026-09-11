@@ -2,55 +2,37 @@
 import ThemeToggle from './ThemeToggle.astro';
 import LanguageToggle from './LanguageToggle.astro';
 import { localizePath, type Locale } from '@/i18n/routing';
-import type { BilingualText } from '@/lib/content';
 
 export interface Props {
-	title?: string | BilingualText;
-	description?: string | BilingualText;
-	keywords?: string | BilingualText;
-	/** The locale rendered by the server for this page. */
-	locale?: Locale;
-	/** Equivalent URL in the other locale. */
-	alternateHref?: string;
-	/** Localized SEO values consumed by the page-level metadata implementation. */
-	titleJa?: string;
-	titleEn?: string;
-	descriptionJa?: string;
-	descriptionEn?: string;
-	canonicalHref?: string;
+	title: string;
+	description: string;
+	locale: Locale;
+	alternateHref: string;
+	titleJa: string;
+	titleEn: string;
+	descriptionJa: string;
+	descriptionEn: string;
 }
 
 const {
-	title: titleValue = { ja: "中野暁登", en: "Akito Nakano" },
-	description: descriptionValue = { ja: "中野暁登のポートフォリオ。", en: "Portfolio of Akito Nakano." },
-	keywords: keywordsValue = "",
-	locale = 'ja',
+	title,
+	description,
+	locale,
 	alternateHref,
 	titleJa,
 	titleEn,
 	descriptionJa,
 	descriptionEn,
-	canonicalHref,
 } = Astro.props;
 
-const textForLocale = (value: string | BilingualText, targetLocale: Locale) =>
-	typeof value === 'string' ? value : targetLocale === 'en' ? value.en || value.ja : value.ja;
-
-const title = textForLocale(titleValue, locale);
-const description = textForLocale(descriptionValue, locale);
-const keywords = textForLocale(keywordsValue, locale);
-const seoTitleJa = titleJa ?? textForLocale(titleValue, 'ja');
-const seoTitleEn = titleEn ?? textForLocale(titleValue, 'en');
-const seoDescriptionJa = descriptionJa ?? textForLocale(descriptionValue, 'ja');
-const seoDescriptionEn = descriptionEn ?? textForLocale(descriptionValue, 'en');
 const siteUrl = 'https://nakano1122.github.io';
 const toAbsoluteUrl = (href: string) => {
 	const url = new URL(href, siteUrl);
 	if (!url.pathname.endsWith('/')) url.pathname += '/';
 	return url.toString();
 };
-const canonicalUrl = toAbsoluteUrl(canonicalHref ?? Astro.url.pathname);
-const alternateUrl = toAbsoluteUrl(alternateHref ?? localizePath(locale === 'ja' ? 'en' : 'ja', Astro.url.pathname));
+const canonicalUrl = toAbsoluteUrl(Astro.url.pathname);
+const alternateUrl = toAbsoluteUrl(alternateHref);
 const japaneseUrl = locale === 'ja' ? canonicalUrl : alternateUrl;
 const englishUrl = locale === 'en' ? canonicalUrl : alternateUrl;
 const ogLocale = locale === 'ja' ? 'ja_JP' : 'en_US';
@@ -78,7 +60,6 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		{keywords && <meta name="keywords" content={keywords} />}
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
@@ -110,8 +91,8 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 				"alternateName": locale === 'ja' ? "Akito Nakano" : "中野暁登",
 				"url": canonicalUrl
 			},
-			"name": locale === 'ja' ? seoTitleJa : seoTitleEn,
-			"description": locale === 'ja' ? seoDescriptionJa : seoDescriptionEn
+			"name": locale === 'ja' ? titleJa : titleEn,
+			"description": locale === 'ja' ? descriptionJa : descriptionEn
 		})} />}
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,10 +315,6 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		letter-spacing: -0.04em;
 	}
 
-	.page-header p:last-child {
-		color: var(--color-text-secondary);
-	}
-
 	/* Section spacing */
 	.section {
 		display: grid;
@@ -445,18 +422,6 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 
 	@media (max-width: 360px) {
 		.site-header__inner { gap: var(--space-sm); }
-
-		.site-header__back .back-link {
-			width: 40px;
-			padding: 0;
-			font-size: 0;
-			justify-content: center;
-		}
-
-		.site-header__back .back-link::before {
-			content: '←';
-			font-size: 1rem;
-		}
 
 		.site-navigation {
 			gap: var(--space-sm);

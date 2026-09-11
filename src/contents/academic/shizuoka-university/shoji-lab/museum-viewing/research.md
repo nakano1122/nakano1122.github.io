@@ -6,7 +6,6 @@ summary_ja: "多様な視点で展示物に向き合い、理解を深める対�
 summary_en: "Interactive viewing support that helps visitors engage with exhibits from diverse perspectives and deepen understanding"
 image_ja: "/images/research/museum-viewing_ja.webp"
 image_en: "/images/research/museum-viewing_en.webp"
-status: "completed"
 startDate: 2024-04-01
 endDate: 2025-12-01
 ---
