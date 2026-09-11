@@ -64,6 +64,7 @@ export interface Education {
 	id: string;
 	period: Period;
 	institution: BilingualText;
+	affiliation: BilingualText;
 	laboratory?: { name: BilingualText; website?: string };
 }
 
@@ -207,6 +208,7 @@ export async function loadEducation(): Promise<Education[]> {
 		id: organizationFor(id),
 		period: { startDate: data.startDate, endDate: data.endDate },
 		institution: { ja: data.institution_ja, en: data.institution_en },
+		affiliation: { ja: data.affiliation_ja, en: data.affiliation_en },
 		laboratory: data.laboratory && {
 			name: { ja: data.laboratory.name_ja, en: data.laboratory.name_en },
 			website: data.laboratory.siteUrl,

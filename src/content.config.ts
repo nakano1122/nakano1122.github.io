@@ -129,6 +129,8 @@ const education = defineCollection({
 		endDate: z.coerce.date().optional(),
 		institution_ja: z.string(),
 		institution_en: z.string().optional(),
+		affiliation_ja: z.string(),
+		affiliation_en: z.string().optional(),
 		laboratory: z
 			.object({
 				name_ja: z.string(),

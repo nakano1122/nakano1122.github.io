@@ -25,7 +25,7 @@ links:
 
 <!-- lang:en -->
 
-As a software development project in industry-academia-government collaboration, I led development for a project between Hamamatsu City Museum, NX Wanbishi Archives, and Shizuoka University's Faculty of Informatics.
+As a software development project in industry-academia-government collaboration, I led development for a project between Hamamatsu City Museum, NX WANBISHI ARCHIVES CO., LTD., and Shizuoka University's Faculty of Informatics.
 Built an AI chat application to engage museum visitors with exhibition catalogs.
 
 The chat app features a child character holding a catalog that visitors can ask questions to, referencing the actual catalog content for accurate and detailed answers.

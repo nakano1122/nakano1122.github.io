@@ -11,8 +11,9 @@ export interface Laboratory {
 }
 
 export interface Education {
-  period: Period;
-  institution: BilingualText;
-  laboratory?: Laboratory;
+	period: Period;
+	institution: BilingualText;
+	affiliation: BilingualText;
+	laboratory?: Laboratory;
   content?: BilingualText;
 }
