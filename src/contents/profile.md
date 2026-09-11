@@ -16,10 +16,10 @@ profile:
     en: Akito Nakano
   department:
     ja: 筑波大学 人間総合科学学術院 人間総合科学研究群 情報学学位プログラム 修士1年
-    en: University of Tsukuba, Master's Program in Informatics, Graduate School of Comprehensive Human Sciences
+    en: First-year master's student in the Master's Program in Informatics, Graduate School of Comprehensive Human Sciences, University of Tsukuba
   headline:
     ja: 個人に合わせた検索と推薦で調べ物をもっと手軽に。
-    en: Make research easier with personalized search and recommendations.
+    en: Make finding information easier with personalized search and recommendations.
   bio:
     ja: 「欲しい情報に辿り着けない」という課題を原点に、情報検索・推薦を研究しています。一人ひとりの目的や興味を捉え、知りたいと思った瞬間に必要な情報へ届く仕組みの実現を目指します。
     en: Starting from the challenge of “being unable to find the information you want,” we conduct research on information retrieval and recommendation systems. We aim to develop a system that understands each individual’s goals and interests and delivers the necessary information the moment they want to know it.

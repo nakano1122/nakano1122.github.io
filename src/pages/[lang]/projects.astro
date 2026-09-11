@@ -13,7 +13,7 @@ const appProjects = developments.filter((development) => development.area === 'a
 
 	<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'App Development | Akito Nakano' : 'アプリ開発 | 中野暁登'} titleJa="アプリ開発 | 中野暁登" titleEn="App Development | Akito Nakano" description={locale === 'en' ? 'Apps and hackathon work pursued independently.' : '個人で取り組んだアプリ開発とハッカソンの成果を紹介します。'} descriptionJa="個人で取り組んだアプリ開発とハッカソンの成果を紹介します。" descriptionEn="Apps and hackathon work pursued independently.">
 	<main id="main-content" class="main">
-		<header class="page-header"><h1><span class="lang-ja">ハッカソン</span><span class="lang-en">App Development</span></h1></header>
+		<header class="page-header"><h1><span class="lang-ja">ハッカソン</span><span class="lang-en">Hackathons</span></h1></header>
 		<AppDevelopmentProjectsSection projects={appProjects} locale={locale} />
 	</main>
 </Layout>
