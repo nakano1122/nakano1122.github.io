@@ -139,7 +139,7 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 				<nav class="site-navigation" aria-label={locale === 'ja' ? '主要ページ' : 'Primary pages'}>
 					<a href={localizePath(locale, '/academic')}><span class="lang-ja">大学</span><span class="lang-en">Academic activities</span></a>
 					<a href={`${localizePath(locale)}#outside-activities`}><span class="lang-ja">業務</span><span class="lang-en">Activities outside university</span></a>
-					<a href={`${localizePath(locale)}#outside-activities`}><span class="lang-ja">ハッカソン</span><span class="lang-en">Activities outside university</span></a>
+					<a href={`${localizePath(locale)}#outside-activities`}><span class="lang-ja">アプリ開発</span><span class="lang-en">Activities outside university</span></a>
 				</nav>
 				{backLink && <div class="site-header__back"><BackToNav href={backLink.href} labelJa={backLink.labelJa} labelEn={backLink.labelEn} /></div>}
 				<div class="site-header__controls">

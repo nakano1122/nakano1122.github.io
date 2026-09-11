@@ -3,7 +3,7 @@
  * プロジェクトカードグリッドコンポーネント
  * Research と Development の両方で使用
  */
-import type { Research, Development, BilingualText } from '@/lib/content';
+import type { Research, Development } from '@/lib/content';
 import { localizePath, type Locale } from '@/i18n/routing';
 import ProjectCard from './ProjectCard.astro';
 
@@ -16,20 +16,6 @@ export interface Props {
 
 const { type, items, locale = 'ja', headingLevel = 3 } = Astro.props;
 
-const researchCollaborators: Record<string, BilingualText> = {
-	'personalized-search': {
-		ja: '株式会社ビズリーチ',
-		en: 'BizReach, Inc.',
-	},
-	'museum-recommend': {
-		ja: '国立民族学博物館',
-		en: 'National Museum of Ethnology',
-	},
-	'museum-viewing': {
-		ja: '国立民族学博物館',
-		en: 'National Museum of Ethnology',
-	},
-};
 ---
 
 <div class="card-grid">
@@ -38,7 +24,6 @@ const researchCollaborators: Record<string, BilingualText> = {
 			href={localizePath(locale, `/research/${research.id}`)}
 			image={research.image}
 			title={research.title}
-			collaborator={researchCollaborators[research.id]}
 			summary={research.summary}
 			cta={{ ja: '研究内容を見る', en: 'Read research' }}
 			headingLevel={headingLevel}

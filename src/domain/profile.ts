@@ -48,6 +48,5 @@ export interface ProfileCertification {
 export interface Recognition {
   date: Date;
   title: ProfileText;
-  summary: ProfileText;
   links?: ExternalLink[];
 }

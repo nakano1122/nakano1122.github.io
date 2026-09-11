@@ -16,13 +16,13 @@ const { profile } = Astro.props;
 			{profile.recognitions.map((recognition) => recognition.links?.[0] ? (
 				<a class="list-item" href={recognition.links[0]} target="_blank" rel="noopener noreferrer">
 					<span class="item-date">{formatYearMonth(recognition.date)}</span>
-					<span class="item-copy"><strong><span class="lang-ja">{recognition.title.ja}</span><span class="lang-en">{recognition.title.en}</span></strong><span><span class="lang-ja">{recognition.summary.ja}</span><span class="lang-en">{recognition.summary.en}</span></span></span>
+					<span class="item-copy"><strong><span class="lang-ja">{recognition.title.ja}</span><span class="lang-en">{recognition.title.en}</span></strong></span>
 					<span aria-hidden="true">↗</span>
 				</a>
 			) : (
 				<div class="list-item">
 					<span class="item-date">{formatYearMonth(recognition.date)}</span>
-					<span class="item-copy"><strong><span class="lang-ja">{recognition.title.ja}</span><span class="lang-en">{recognition.title.en}</span></strong><span><span class="lang-ja">{recognition.summary.ja}</span><span class="lang-en">{recognition.summary.en}</span></span></span>
+					<span class="item-copy"><strong><span class="lang-ja">{recognition.title.ja}</span><span class="lang-en">{recognition.title.en}</span></strong></span>
 				</div>
 			))}
 		</div>

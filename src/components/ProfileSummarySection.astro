@@ -2,19 +2,21 @@
 /**
  * TOP 用プロフィール概要セクション
  */
-import type { Development, Profile, Research } from '@/lib/content';
+import type { Development, Profile, Research, WorkExperience } from '@/lib/content';
 import { localizePath, type Locale } from '@/i18n/routing';
 
 export interface Props {
 	profile: Profile;
 	researchEntries: Research[];
 	developmentEntries: Development[];
+	workEntries: WorkExperience[];
 	locale?: Locale;
 }
 
-const { profile, researchEntries, developmentEntries, locale = 'ja' } = Astro.props;
+const { profile, researchEntries, developmentEntries, workEntries, locale = 'ja' } = Astro.props;
 const currentResearchEntries = researchEntries.filter((research) => !research.period.endDate);
 const currentDevelopmentEntries = developmentEntries.filter((development) => !development.period.endDate);
+const currentWorkEntries = workEntries.filter((work) => !work.period.endDate);
 
 const activityItems = [
 	...currentResearchEntries.map((research) => ({
@@ -35,12 +37,20 @@ const activityItems = [
 		title: development.name,
 		description: development.title,
 	})),
+	...currentWorkEntries.map((work) => ({
+		type: 'career',
+		href: localizePath(locale, '/work'),
+		external: false,
+		labelJa: '業務',
+		labelEn: 'Work',
+		title: work.company,
+		description: work.position,
+	})),
 ];
 ---
 
 <section class="profile-summary" aria-labelledby="profile-summary-title">
 	<div class="profile-copy">
-		<p class="eyebrow">Policy</p>
 		<h2 id="profile-summary-title" class="profile-title">
 			<span class="lang-ja">{profile.headline.ja}</span>
 			<span class="lang-en">{profile.headline.en}</span>

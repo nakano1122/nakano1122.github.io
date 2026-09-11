@@ -14,10 +14,9 @@ export interface Props {
 	talks: Talk[];
 	awards: Award[];
 	locale: Locale;
-	order: number;
 }
 
-const { education, research, development, talks, awards, locale, order } = Astro.props;
+const { education, research, development, talks, awards, locale } = Astro.props;
 const period = {
 	ja: `${formatYearMonth(education.period.startDate)} - ${education.period.endDate ? formatYearMonth(education.period.endDate) : '現在'}`,
 	en: `${formatYearMonth(education.period.startDate)} - ${education.period.endDate ? formatYearMonth(education.period.endDate) : 'Present'}`,
@@ -25,7 +24,7 @@ const period = {
 const hasActivities = research.length + development.length + talks.length + awards.length > 0;
 ---
 
-<section class="institution" aria-labelledby={`${education.id}-title`} data-order={String(order).padStart(2, '0')}>
+<section class="institution" aria-labelledby={`${education.id}-title`}>
 	<header class="institution-header">
 		<h2 id={`${education.id}-title`}><span class="lang-ja">{education.institution.ja}</span><span class="lang-en">{education.institution.en || education.institution.ja}</span></h2>
 		<dl class="institution-meta">
@@ -35,9 +34,9 @@ const hasActivities = research.length + development.length + talks.length + awar
 	</header>
 
 	{hasActivities && <div class="institution-activities">
-		{research.length > 0 && <div class="activity-group"><h3><span class="lang-ja">研究</span><span class="lang-en">Research</span></h3><ResearchSection entries={research} showHeader={false} sectionId={`${education.id}-research`} locale={locale} headingLevel={4} /></div>}
+		{research.length > 0 && <div class="activity-group" role="group" aria-label={locale === 'ja' ? '研究' : 'Research'}><ResearchSection entries={research} showHeader={false} sectionId={`${education.id}-research`} locale={locale} headingLevel={4} /></div>}
 		{development.length > 0 && <div class="activity-group"><h3><span class="lang-ja">開発</span><span class="lang-en">Development</span></h3><DevelopmentSection entries={development} showHeader={false} sectionId={`${education.id}-development`} locale={locale} headingLevel={4} /></div>}
-		{talks.length > 0 && <div class="activity-group"><h3><span class="lang-ja">発表</span><span class="lang-en">Presentations</span></h3><TalksSection talks={talks} showHeader={false} sectionId={`${education.id}-talks`} /></div>}
+		{talks.length > 0 && <div class="activity-group" role="group" aria-label={locale === 'ja' ? '発表' : 'Presentations'}><TalksSection talks={talks} showHeader={false} sectionId={`${education.id}-talks`} /></div>}
 		{awards.length > 0 && <div class="activity-group"><h3><span class="lang-ja">受賞</span><span class="lang-en">Awards</span></h3><AwardsListSection awards={awards} showHeader={false} sectionId={`${education.id}-awards`} /></div>}
 	</div>}
 </section>
@@ -56,28 +55,7 @@ const hasActivities = research.length + development.length + talks.length + awar
 		box-shadow: 0 1rem 3rem var(--color-accent-soft);
 	}
 
-	.institution::before {
-		position: absolute;
-		top: clamp(var(--space-xl), 4vw, var(--space-3xl));
-		right: clamp(var(--space-xl), 4vw, var(--space-3xl));
-		color: var(--color-accent-soft);
-		content: attr(data-order);
-		font-family: var(--font-display);
-		font-size: clamp(4rem, 10vw, 7rem);
-		font-weight: 700;
-		line-height: 1;
-		pointer-events: none;
-	}
-
 	.institution-header { position: relative; z-index: 1; align-self: start; }
-	.institution-index {
-		margin-bottom: var(--space-lg);
-		color: var(--color-text-muted);
-		font-size: 0.7rem;
-		font-weight: 600;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-	}
 	.institution h2 { max-width: 20rem; font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.5; letter-spacing: -0.02em; }
 	.institution-meta { display: grid; gap: var(--space-lg); margin-top: var(--space-2xl); }
 	.institution-meta div { display: grid; gap: var(--space-xs); }
@@ -104,8 +82,7 @@ const hasActivities = research.length + development.length + talks.length + awar
 			border-radius: 0;
 			box-shadow: none;
 		}
-		.institution::before { top: var(--space-lg); right: var(--space-lg); font-size: 4.5rem; }
-		.institution h2 { max-width: calc(100% - 3.5rem); font-size: 1.45rem; }
+		.institution h2 { font-size: 1.45rem; }
 		.institution-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-xl); }
 		.institution-meta dd { font-size: 0.8rem; }
 		.institution-activities { gap: var(--space-xl); }

@@ -1,0 +1,47 @@
+---
+import type { Development } from '@/lib/content';
+import { localizePath, type Locale } from '@/i18n/routing';
+import AwardsListSection from './AwardsListSection.astro';
+import ProjectCard from './ProjectCard.astro';
+
+export interface Props {
+	projects: Development[];
+	locale?: Locale;
+}
+
+const { projects, locale = 'ja' } = Astro.props;
+---
+
+<section class="projects" aria-label={locale === 'ja' ? 'プロダクト一覧' : 'Products'}>
+	{projects.map((project) => {
+		const projectAwards = project.awards;
+		return (
+			<article class="project" id={project.id}>
+				<ProjectCard
+					href={localizePath(locale, `/development/${project.id}`)}
+					image={project.image}
+					title={project.title}
+					cta={{ ja: '開発詳細を見る', en: 'View development' }}
+					headingLevel={3}
+				/>
+				{projectAwards.length > 0 && (
+					<div class="project-awards">
+						<h3><span class="lang-ja">受賞</span><span class="lang-en">Awards</span></h3>
+						<AwardsListSection awards={projectAwards} showHeader={false} sectionId={`${project.id}-awards`} />
+					</div>
+				)}
+			</article>
+		);
+	})}
+</section>
+
+<style>
+	.projects { display: grid; gap: var(--space-3xl); }
+	.project { scroll-margin-top: var(--space-xl); }
+	.project-awards { margin-top: var(--space-xl); }
+	.project-awards h3 { font-size: 0.95rem; margin-bottom: var(--space-md); }
+
+	@media (max-width: 768px) {
+		.projects { gap: var(--space-2xl); }
+	}
+</style>

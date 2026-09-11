@@ -12,8 +12,7 @@ const [educationEntries, researchEntries, developments, talks, awards] = await P
 	loadEducation(), loadResearch(), loadDevelopment(), loadTalks(), loadAwardsByCategory('academic'),
 ]);
 const academicProjects = developments.filter((development) => development.area === 'academic');
-const institutions = educationEntries.map((education, index) => ({
-	order: index + 1,
+const institutions = educationEntries.map((education) => ({
 	education,
 	research: researchEntries.filter((entry) => entry.organization === education.id),
 	development: academicProjects.filter((entry) => entry.organization === education.id),

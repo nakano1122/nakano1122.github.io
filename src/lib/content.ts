@@ -33,7 +33,6 @@ export interface Profile {
 	recognitions: {
 		date: Date;
 		title: BilingualText;
-		summary: BilingualText;
 		links?: string[];
 	}[];
 }
@@ -58,6 +57,7 @@ export interface Development {
 	image?: BilingualText;
 	repository?: string;
 	links?: string[];
+	awards: Award[];
 }
 
 export interface Education {
@@ -108,6 +108,20 @@ export interface WorkExperience {
 const byNewest = <T extends { date?: Date; period?: Period }>(items: T[]) =>
 	items.sort((a, b) => (b.date ?? b.period!.startDate).getTime() - (a.date ?? a.period!.startDate).getTime());
 
+const workByLatestEnd = (items: WorkExperience[]) =>
+	items.sort((a, b) => {
+		const aEnd = a.period.endDate?.getTime();
+		const bEnd = b.period.endDate?.getTime();
+
+		if (aEnd !== bEnd) {
+			if (aEnd === undefined) return -1;
+			if (bEnd === undefined) return 1;
+			return bEnd - aEnd;
+		}
+
+		return b.period.startDate.getTime() - a.period.startDate.getTime();
+	});
+
 const imageFor = (data: { image?: string; image_ja?: string; image_en?: string }): BilingualText | undefined => {
 	const ja = data.image_ja ?? data.image;
 	return ja ? { ja, en: data.image_en ?? ja } : undefined;
@@ -141,6 +155,14 @@ const developmentFor = (
 	image: imageFor(data),
 	repository: data.repository,
 	links: data.links,
+	awards: data.awards.map((award) => ({
+		organization,
+		date: award.date,
+		title: { ja: award.title_ja, en: award.title_en },
+		summary: award.summary_ja ? { ja: award.summary_ja, en: award.summary_en } : undefined,
+		category: data.area,
+		links: award.links,
+	})),
 });
 
 export async function loadProfile(): Promise<Profile> {
@@ -232,7 +254,7 @@ export async function loadPapersByResearchId(researchId: string): Promise<Paper[
 }
 
 export async function loadWork(): Promise<WorkExperience[]> {
-	return byNewest((await getCollection('work')).map(({ data }) => ({
+	return workByLatestEnd((await getCollection('work')).map(({ data }) => ({
 		company: data.company,
 		position: data.position,
 		summary: data.summary,

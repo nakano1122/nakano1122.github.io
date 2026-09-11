@@ -39,7 +39,6 @@ const profile = defineCollection({
 			z.object({
 				date: z.coerce.date(),
 				title: z.object({ ja: z.string(), en: z.string() }),
-				summary: z.object({ ja: z.string(), en: z.string() }),
 				links: z.array(z.string()).optional(),
 			}),
 		),
@@ -80,7 +79,7 @@ const papers = defineCollection({
 });
 
 const developments = defineCollection({
-	loader: glob({ pattern: '**/project.md', base: './src/contents' }),
+	loader: glob({ pattern: '{**/project.md,projects/app-development/*.md}', base: './src/contents' }),
 	schema: z.object({
 		id: z.string(),
 		area: z.enum(['academic', 'app-development', 'machine-learning']),
@@ -95,6 +94,18 @@ const developments = defineCollection({
 		image_en: z.string().optional(),
 		repository: z.string().optional(),
 		links: z.array(z.string()).optional(),
+		awards: z.array(
+			z.object({
+				date: z.coerce.date(),
+				title_ja: z.string(),
+				title_en: z.string().optional(),
+				summary_ja: z.string().optional(),
+				summary_en: z.string().optional(),
+				description_ja: z.string().optional(),
+				description_en: z.string().optional(),
+				links: z.array(z.string()).optional(),
+			}),
+		).default([]),
 	}),
 });
 

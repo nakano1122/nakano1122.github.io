@@ -47,9 +47,6 @@ recognitions:
     title:
       ja: 令和7年度静岡大学学生表彰
       en: Shizuoka University President's Award FY2025
-    summary:
-      ja: 国内学会での受賞 & 報道発表
-      en: Domestic conference award & press coverage
     links:
       - https://www.inf.shizuoka.ac.jp/news/5126/
 ---

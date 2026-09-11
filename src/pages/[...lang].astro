@@ -4,6 +4,7 @@ import {
 	loadProfile,
 	loadResearch,
 	loadDevelopment,
+	loadWork,
 } from '@/lib/content';
 import { alternateLocalePath } from '@/i18n/routing';
 
@@ -30,6 +31,7 @@ const locale = Astro.params.lang === 'en' ? 'en' : 'ja';
 const profile = await loadProfile();
 const researchEntries = await loadResearch();
 const developmentEntries = await loadDevelopment();
+const workEntries = await loadWork();
 const projectEntries = developmentEntries.filter((development) => development.area === 'app-development');
 const localized = (text: { ja: string; en?: string }) => locale === 'en' ? text.en || text.ja : text.ja;
 const title = {
@@ -62,6 +64,7 @@ const description = {
 				profile={profile}
 				researchEntries={researchEntries}
 				developmentEntries={projectEntries}
+				workEntries={workEntries}
 				locale={locale}
 			/>
 			<ProfileHighlightsSection profile={profile} />
