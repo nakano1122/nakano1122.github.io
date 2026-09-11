@@ -34,27 +34,18 @@ const developmentEntries = await loadDevelopment();
 const workEntries = await loadWork();
 const projectEntries = developmentEntries.filter((development) => development.area === 'app-development');
 const localized = (text: { ja: string; en?: string }) => locale === 'en' ? text.en || text.ja : text.ja;
-const title = {
-	ja: '中野暁登',
-	en: 'Akito Nakano',
-};
-const description = {
-	ja: '中野暁登のポートフォリオ。',
-	en: 'Portfolio of Akito Nakano.',
-};
 ---
 
 <Layout
 	locale={locale}
 	alternateHref={alternateLocalePath(locale, Astro.url.pathname)}
-	title={localized(title)}
-	titleJa={title.ja}
-	titleEn={title.en}
-	description={localized(description)}
-	descriptionJa={description.ja}
-	descriptionEn={description.en}
+	title={localized(profile.seo.title)}
+	titleJa={profile.seo.title.ja}
+	titleEn={profile.seo.title.en}
+	description={localized(profile.seo.description)}
+	descriptionJa={profile.seo.description.ja}
+	descriptionEn={profile.seo.description.en}
 	keywords={localized(profile.seo.keywords)}
-	headerMaxWidth="880px"
 >
 	<main id="main-content" class="main">
 		<HeroSection profile={profile} />
@@ -77,13 +68,13 @@ const description = {
 
 <style>
 	.main {
-		max-width: 880px;
 		overflow-x: hidden;
-		margin: 0 auto;
-		padding: 0 var(--space-xl);
 	}
 
 	.content {
+		display: grid;
+		gap: var(--space-3xl);
+		max-width: 55rem;
 		padding-bottom: var(--space-4xl);
 	}
 
@@ -91,9 +82,4 @@ const description = {
 		scroll-margin-top: var(--space-3xl);
 	}
 
-	@media (max-width: 768px) {
-		.main {
-			padding: 0 var(--space-lg);
-		}
-	}
 </style>

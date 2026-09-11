@@ -93,26 +93,28 @@ const atcoderColor = getAtcoderRankColor(profile.socialLinks.atcoder?.rank);
 
 <style>
 	.hero {
-		min-height: min(58vh, 42rem);
+		min-height: min(48vh, 36rem);
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: var(--space-3xl) 0 var(--space-xl);
+		padding: var(--space-2xl) 0;
 	}
 
 	.hero-content {
 		display: flex;
 		align-items: center;
-		gap: var(--space-2xl);
+		gap: var(--space-xl);
 	}
 
 	.hero-text {
+		display: grid;
+		gap: var(--space-md);
 		min-width: 0;
 	}
 
 	.hero-avatar {
-		width: 120px;
-		height: 120px;
+		width: 104px;
+		height: 104px;
 		border-radius: 50%;
 		object-fit: cover;
 		flex-shrink: 0;
@@ -120,16 +122,14 @@ const atcoderColor = getAtcoderRankColor(profile.socialLinks.atcoder?.rank);
 
 	.hero-name {
 		font-family: var(--font-display);
-		font-size: clamp(2.5rem, 8vw, 4rem);
+		font-size: clamp(2.25rem, 7vw, 3.5rem);
 		font-weight: 700;
 		line-height: 1.15;
-		margin-bottom: var(--space-md);
 		color: var(--color-text);
 	}
 
 	.hero-affiliation {
 		max-width: 42rem;
-		margin-bottom: var(--space-lg);
 		color: var(--color-text-secondary);
 		font-size: 0.95rem;
 		line-height: 1.7;
@@ -138,7 +138,7 @@ const atcoderColor = getAtcoderRankColor(profile.socialLinks.atcoder?.rank);
 	.hero-links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-lg);
+		gap: var(--space-md);
 		align-items: center;
 		max-width: 100%;
 	}
@@ -176,7 +176,6 @@ const atcoderColor = getAtcoderRankColor(profile.socialLinks.atcoder?.rank);
 		height: 1em;
 		vertical-align: -0.125em;
 		flex-shrink: 0;
-		margin-inline: -0.3rem;
 	}
 
 	.atcoder-link {
@@ -196,7 +195,7 @@ const atcoderColor = getAtcoderRankColor(profile.socialLinks.atcoder?.rank);
 	@media (max-width: 768px) {
 		.hero {
 			min-height: auto;
-			padding: var(--space-3xl) 0 var(--space-xl);
+			padding: var(--space-2xl) 0;
 		}
 
 		.hero-content {
@@ -206,8 +205,8 @@ const atcoderColor = getAtcoderRankColor(profile.socialLinks.atcoder?.rank);
 		}
 
 		.hero-avatar {
-			width: 100px;
-			height: 100px;
+			width: 88px;
+			height: 88px;
 		}
 
 		.hero-name {

@@ -21,7 +21,7 @@ const institutions = educationEntries.map((education) => ({
 }));
 ---
 
-<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Academic Activities | Akito Nakano' : '学内の活動 | 中野暁登'} titleJa="学内の活動 | 中野暁登" titleEn="Academic Activities | Akito Nakano" description={locale === 'en' ? 'Research, development, talks, and awards from academic work.' : '大学・大学院での研究、開発、発表、受賞を紹介します。'} descriptionJa="大学・大学院での研究、開発、発表、受賞を紹介します。" descriptionEn="Research, development, talks, and awards from academic work.">
+<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Academic Activities | Akito Nakano' : '学内の活動 | 中野暁登'} titleJa="学内の活動 | 中野暁登" titleEn="Academic Activities | Akito Nakano" description={locale === 'en' ? "Research, development projects, presentations, and awards from Akito Nakano's academic activities at the University of Tsukuba and Shizuoka University." : '筑波大学・静岡大学で取り組んできた情報検索・推薦、ミュージアム支援に関する研究・開発、発表、受賞を紹介します。'} descriptionJa="筑波大学・静岡大学で取り組んできた情報検索・推薦、ミュージアム支援に関する研究・開発、発表、受賞を紹介します。" descriptionEn="Research, development projects, presentations, and awards from Akito Nakano's academic activities at the University of Tsukuba and Shizuoka University.">
 	<main id="main-content" class="main">
 		<header class="page-header"><h1><span class="lang-ja">学内の活動</span><span class="lang-en">Academic Activities</span></h1></header>
 		{institutions.map((institution) => <AcademicInstitutionSection {...institution} locale={locale} />)}
@@ -29,10 +29,6 @@ const institutions = educationEntries.map((education) => ({
 </Layout>
 
 <style>
-	.main { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-xl) var(--space-5xl); }
-	.page-header { max-width: 44rem; padding: clamp(var(--space-3xl), 9vw, var(--space-5xl)) 0 var(--space-4xl); }
-	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-sm); }
-	h1 { font-size: clamp(2.3rem, 5vw, 4.25rem); letter-spacing: -.04em; margin-bottom: var(--space-lg); }
-	.page-header p:last-child { color: var(--color-text-secondary); }
-	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } .page-header { padding: var(--space-3xl) 0 var(--space-2xl); } h1 { font-size: 2.25rem; } }
+	.main { display: grid; gap: var(--space-xl); padding-bottom: var(--space-5xl); }
+	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 </style>

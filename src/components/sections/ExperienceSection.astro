@@ -151,13 +151,17 @@ function formatPeriod(startDate: Date, endDate?: Date): { ja: string; en: string
 		gap: var(--space-3xl);
 	}
 
+	.experience-column {
+		display: grid;
+		gap: var(--space-lg);
+	}
+
 	.experience-subtitle {
 		font-size: 0.85rem;
 		font-weight: 600;
 		color: var(--color-text-muted);
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		margin-bottom: var(--space-lg);
 	}
 
 	/* Timeline */
@@ -234,14 +238,12 @@ function formatPeriod(startDate: Date, endDate?: Date): { ja: string; en: string
 		display: block;
 		font-size: 0.8rem;
 		color: var(--color-text-muted);
-		margin-bottom: 2px;
 		font-weight: 400;
 	}
 
 	.timeline-title {
 		font-size: 1rem;
 		font-weight: 600;
-		margin-bottom: 2px;
 		color: var(--color-text);
 	}
 

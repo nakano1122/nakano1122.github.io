@@ -1,7 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import LanguageToggle from './LanguageToggle.astro';
-import BackToNav from './BackToNav.astro';
 import { localizePath, type Locale } from '@/i18n/routing';
 import type { BilingualText } from '@/lib/content';
 
@@ -19,13 +18,6 @@ export interface Props {
 	descriptionJa?: string;
 	descriptionEn?: string;
 	canonicalHref?: string;
-	/** Maximum content width used to align the page header. */
-	headerMaxWidth?: string;
-	backLink?: {
-		href: string;
-		labelJa: string;
-		labelEn: string;
-	};
 }
 
 const {
@@ -39,8 +31,6 @@ const {
 	descriptionJa,
 	descriptionEn,
 	canonicalHref,
-	headerMaxWidth = '800px',
-	backLink,
 } = Astro.props;
 
 const textForLocale = (value: string | BilingualText, targetLocale: Locale) =>
@@ -132,7 +122,7 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 			{locale === 'ja' ? 'メインコンテンツへスキップ' : 'Skip to main content'}
 		</a>
 		<header class="site-header">
-			<div class="site-header__inner" style={`--site-header-max-width: ${headerMaxWidth}`}>
+			<div class="site-header__inner">
 				<a class="site-identity" href={localizePath(locale)} aria-label={locale === 'ja' ? '中野暁登のポートフォリオ トップ' : 'Akito Nakano portfolio home'}>
 					<span>Akito Nakano</span><small>Portfolio</small>
 				</a>
@@ -141,7 +131,6 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 					<a href={localizePath(locale, '/work')}><span class="lang-ja">業務</span><span class="lang-en">Work</span></a>
 					<a href={localizePath(locale, '/projects')}><span class="lang-ja">アプリ開発</span><span class="lang-en">App development</span></a>
 				</nav>
-				{backLink && <div class="site-header__back"><BackToNav href={backLink.href} labelJa={backLink.labelJa} labelEn={backLink.labelEn} /></div>}
 				<div class="site-header__controls">
 					<LanguageToggle locale={locale} alternateHref={alternateHref} />
 					<ThemeToggle locale={locale} />
@@ -225,6 +214,12 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		--space-4xl: 6rem;
 		--space-5xl: 8rem;
 
+		--page-max-width: 70rem;
+		--page-inline: clamp(var(--space-md), 4vw, var(--space-xl));
+		--site-header-height: 4.75rem;
+		--radius-sm: 0.5rem;
+		--radius-md: 0.75rem;
+
 		--transition-fast: 150ms ease;
 		--transition-base: 250ms ease;
 		--transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -236,8 +231,11 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 
 	* {
 		box-sizing: border-box;
-		margin: 0;
 		padding: 0;
+	}
+
+	h1, h2, h3, h4, h5, h6, p, dl, dd, ol, ul {
+		margin: 0;
 	}
 
 	html {
@@ -246,6 +244,7 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 	}
 
 	body {
+		display: grid;
 		font-family: var(--font-body);
 		background: var(--color-bg);
 		color: var(--color-text);
@@ -316,31 +315,73 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		background: var(--color-text-muted);
 	}
 
+	body > main#main-content {
+		width: min(100%, var(--page-max-width));
+		justify-self: center;
+		padding-inline: var(--page-inline);
+		padding-block-start: calc(var(--site-header-height) + var(--space-2xl));
+	}
+
+	.page-header {
+		display: grid;
+		gap: var(--space-md);
+		max-width: 44rem;
+		padding-block-end: var(--space-2xl);
+	}
+
+	.page-header h1 {
+		font-size: clamp(2rem, 4vw, 3.25rem);
+		letter-spacing: -0.04em;
+	}
+
+	.page-header p:last-child {
+		color: var(--color-text-secondary);
+	}
+
 	/* Section spacing */
 	.section {
-		margin-bottom: var(--space-3xl);
+		display: grid;
+		gap: var(--space-lg);
 	}
 
 	@media (max-width: 768px) {
-		.section {
-			margin-bottom: var(--space-2xl);
+		:root {
+			--site-header-height: 7.75rem;
+		}
+
+		body > main#main-content {
+			padding-block-start: calc(var(--site-header-height) + var(--space-xl));
+		}
+
+		.page-header {
+			gap: var(--space-md);
+			padding-block-end: var(--space-xl);
+		}
+
+		.page-header h1 {
+			font-size: 2rem;
 		}
 	}
 
 	.site-header {
+		position: fixed;
+		inset-block-start: 0;
+		z-index: 100;
 		width: 100%;
+		display: grid;
 		background: var(--color-bg);
 		border-bottom: 1px solid var(--color-border);
 	}
 
 	.site-header__inner {
-		display: flex;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
-		justify-content: space-between;
 		gap: var(--space-md);
-		max-width: var(--site-header-max-width);
-		margin-inline: auto;
-		padding: var(--space-lg) var(--space-xl);
+		width: min(100%, var(--page-max-width));
+		justify-self: center;
+		min-height: var(--site-header-height);
+		padding-inline: var(--page-inline);
 	}
 
 	.site-identity {
@@ -354,7 +395,7 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 	}
 
 	.site-identity small {
-		margin-top: 0.15rem;
+		display: block;
 		color: var(--color-text-muted);
 		font-size: 0.62rem;
 		font-weight: 500;
@@ -365,8 +406,8 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 	.site-navigation {
 		display: flex;
 		min-width: 0;
+		justify-content: end;
 		gap: var(--space-lg);
-		margin-left: auto;
 		overflow-x: auto;
 		white-space: nowrap;
 	}
@@ -381,10 +422,6 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 	.site-navigation a:hover { color: var(--color-text); }
 	.site-navigation a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
-	.site-header__back {
-		min-width: 0;
-	}
-
 	.site-header__controls {
 		display: flex;
 		flex: 0 0 auto;
@@ -394,18 +431,16 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 
 	@media (max-width: 768px) {
 		.site-header__inner {
-			flex-wrap: wrap;
-			padding: var(--space-md) var(--space-lg);
+			grid-template-columns: minmax(0, 1fr) auto;
+			padding-block: var(--space-sm);
 		}
 
 		.site-navigation {
-			order: 4;
+			grid-column: 1 / -1;
 			width: 100%;
+			justify-content: start;
 			gap: var(--space-md);
-			padding-top: var(--space-xs);
 		}
-
-		.site-header__back { margin-left: auto; }
 	}
 
 	@media (max-width: 360px) {

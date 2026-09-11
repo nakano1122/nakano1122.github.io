@@ -11,18 +11,14 @@ const developments = await loadDevelopment();
 const appProjects = developments.filter((development) => development.area === 'app-development');
 ---
 
-	<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'App Development | Akito Nakano' : 'アプリ開発 | 中野暁登'} titleJa="アプリ開発 | 中野暁登" titleEn="App Development | Akito Nakano" description={locale === 'en' ? 'Apps and hackathon work pursued independently.' : '個人で取り組んだアプリ開発とハッカソンの成果を紹介します。'} descriptionJa="個人で取り組んだアプリ開発とハッカソンの成果を紹介します。" descriptionEn="Apps and hackathon work pursued independently.">
+	<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'App Development | Akito Nakano' : 'アプリ開発 | 中野暁登'} titleJa="アプリ開発 | 中野暁登" titleEn="App Development | Akito Nakano" description={locale === 'en' ? 'Hackathon projects including an app for unified notification management and an iOS app that helps engineers share accounts.' : 'ハッカソンで開発した、通知を一括管理するアプリと、エンジニア同士のアカウント共有を支援する iOS アプリを紹介します。'} descriptionJa="ハッカソンで開発した、通知を一括管理するアプリと、エンジニア同士のアカウント共有を支援する iOS アプリを紹介します。" descriptionEn="Hackathon projects including an app for unified notification management and an iOS app that helps engineers share accounts.">
 	<main id="main-content" class="main">
-		<header class="page-header"><h1><span class="lang-ja">ハッカソン</span><span class="lang-en">Hackathons</span></h1></header>
+		<header class="page-header"><h1><span class="lang-ja">アプリ開発</span><span class="lang-en">App Development</span></h1></header>
 		<AppDevelopmentProjectsSection projects={appProjects} locale={locale} />
 	</main>
 </Layout>
 
 <style>
-	.main { max-width: 900px; margin: 0 auto; padding: 0 var(--space-xl) var(--space-4xl); }
-	.page-header { padding: var(--space-xl) 0 var(--space-3xl); }
-	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-sm); }
-	h1 { font-size: 2rem; margin-bottom: var(--space-md); }
-	.page-header p:last-child { color: var(--color-text-secondary); }
-	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } h1 { font-size: 1.75rem; } }
+	.main { padding-bottom: var(--space-4xl); }
+	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 </style>

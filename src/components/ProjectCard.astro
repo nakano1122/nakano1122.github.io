@@ -11,11 +11,12 @@ export interface Props {
   title: BilingualText;
   label?: BilingualText;
   summary?: BilingualText;
+  awards?: BilingualText[];
   cta?: BilingualText;
   headingLevel?: 3 | 4;
 }
 
-const { href, image, title, label, summary, cta, headingLevel = 3 } = Astro.props;
+const { href, image, title, label, summary, awards = [], cta, headingLevel = 3 } = Astro.props;
 ---
 
 <a class="card" href={href}>
@@ -49,6 +50,16 @@ const { href, image, title, label, summary, cta, headingLevel = 3 } = Astro.prop
         <span class="lang-en">{summary.en || summary.ja}</span>
       </p>
     )}
+    {awards.length > 0 && (
+      <div class="card-awards">
+        {awards.map((award) => (
+          <span class="card-award">
+            <span class="lang-ja">{award.ja}</span>
+            <span class="lang-en">{award.en || award.ja}</span>
+          </span>
+        ))}
+      </div>
+    )}
     <span class="card-link">
       <span class="lang-ja">{cta?.ja || '詳細を見る'} →</span>
       <span class="lang-en">{cta?.en || cta?.ja || 'View details'} →</span>
@@ -60,18 +71,18 @@ const { href, image, title, label, summary, cta, headingLevel = 3 } = Astro.prop
   .card {
     display: flex;
     flex-direction: column;
+	  height: 100%;
     border: 1px solid var(--color-border);
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+    transition: border-color var(--transition-base), background-color var(--transition-base);
   }
 
   .card:hover {
 	border-color: var(--color-text-muted);
-	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-	transform: translateY(-2px);
+	background: var(--color-bg-elevated);
   }
 
   .card:focus-visible {
@@ -141,8 +152,21 @@ const { href, image, title, label, summary, cta, headingLevel = 3 } = Astro.prop
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--color-text-secondary);
-    margin-top: var(--space-sm);
     transition: color var(--transition-base);
+  }
+
+  .card-awards {
+    display: grid;
+    gap: var(--space-xs);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .card-award {
+    color: var(--color-award);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.5;
   }
 
   .card:hover .card-link {

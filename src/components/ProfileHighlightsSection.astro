@@ -42,10 +42,11 @@ const { profile } = Astro.props;
 </section>
 
 <style>
-	.highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl); margin-bottom: var(--space-4xl); }
-	.highlight-list h2 { margin-bottom: var(--space-lg); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-border); font-size: 1.15rem; }
+	.highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl); }
+	.highlight-list { display: grid; gap: var(--space-xl); }
+	.highlight-list h2 { padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border); font-size: 1.15rem; }
 	.list-items { display: grid; }
-	.list-item { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: var(--space-sm); align-items: start; padding: var(--space-md) 0; border-bottom: 1px solid var(--color-border); }
+	.list-item { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr) auto; gap: var(--space-md); align-items: start; padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-border); }
 	a.list-item { transition: color var(--transition-fast); }
 	a.list-item:hover { color: var(--color-text-secondary); }
 	a.list-item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
@@ -53,5 +54,5 @@ const { profile } = Astro.props;
 	.item-copy { display: grid; gap: 0.1rem; min-width: 0; color: var(--color-text-secondary); font-size: 0.82rem; line-height: 1.6; }
 	.item-copy strong { color: var(--color-text); font-size: 0.9rem; font-weight: 600; }
 	.list-item > [aria-hidden] { color: var(--color-text-muted); font-size: 0.8rem; }
-	@media (max-width: 768px) { .highlights { grid-template-columns: 1fr; gap: var(--space-2xl); margin-bottom: var(--space-3xl); } }
+	@media (max-width: 768px) { .highlights { grid-template-columns: 1fr; gap: var(--space-3xl); } .highlight-list { gap: var(--space-lg); } .list-item { grid-template-columns: 5rem minmax(0, 1fr) auto; gap: var(--space-sm); } }
 </style>

@@ -4,6 +4,7 @@
  * Research と Development で共有
  */
 import Layout from './Layout.astro';
+import BackToNav from './BackToNav.astro';
 import type { BilingualText } from '@/lib/content';
 import type { Locale } from '@/i18n/routing';
 
@@ -80,11 +81,10 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 	titleEn={titleEn}
 	descriptionJa={descriptionJa}
 	descriptionEn={descriptionEn}
-	headerMaxWidth="800px"
-	backLink={backLink}
 >
 	<main id="main-content" class="main">
 		<article class="project-detail">
+			<BackToNav href={backLink.href} labelJa={backLink.labelJa} labelEn={backLink.labelEn} />
 			<header class="project-header">
 				<div class="project-meta">
 					{label && (
@@ -165,13 +165,18 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 
 <style>
 	.main {
-		max-width: 800px;
-		margin: 0 auto;
-		padding: var(--space-2xl) var(--space-xl) var(--space-4xl);
+		padding-bottom: var(--space-4xl);
+	}
+
+	.project-detail {
+		display: grid;
+		gap: var(--space-2xl);
+		max-width: 50rem;
 	}
 
 	.project-header {
-		margin-bottom: var(--space-2xl);
+		display: grid;
+		gap: var(--space-md);
 	}
 
 	.project-meta {
@@ -179,7 +184,6 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 		align-items: center;
 		flex-wrap: wrap;
 		gap: var(--space-sm);
-		margin-bottom: var(--space-md);
 	}
 
 	.label {
@@ -201,7 +205,6 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 		font-size: 1.75rem;
 		font-weight: 700;
 		line-height: 1.4;
-		margin-bottom: var(--space-md);
 		color: var(--color-text);
 	}
 
@@ -212,8 +215,7 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 	}
 
 	.project-image {
-		margin-bottom: var(--space-2xl);
-		border-radius: 8px;
+		border-radius: var(--radius-sm);
 		overflow: hidden;
 		background: var(--color-bg-subtle);
 	}
@@ -225,35 +227,26 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 	}
 
 	.project-content {
-		margin-bottom: var(--space-2xl);
+		display: grid;
+		gap: var(--space-lg);
 		font-size: 1rem;
 		line-height: 1.8;
 		color: var(--color-text);
 	}
 
-	.project-content :global(p) {
-		margin-bottom: var(--space-lg);
-	}
-
-	.project-content :global(p:last-child) {
-		margin-bottom: 0;
-	}
-
 	.project-content :global(h2),
 	.project-content :global(h3) {
-		margin-top: var(--space-2xl);
-		margin-bottom: var(--space-md);
+		padding-top: var(--space-lg);
 		font-weight: 600;
 	}
 
 	.project-content :global(ul),
 	.project-content :global(ol) {
-		margin-bottom: var(--space-lg);
 		padding-left: var(--space-xl);
 	}
 
 	.project-content :global(li) {
-		margin-bottom: var(--space-sm);
+		padding-block: calc(var(--space-xs) / 2);
 	}
 
 	.project-links {
@@ -273,7 +266,7 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 		color: var(--color-text);
 		background: var(--color-bg-subtle);
 		border: 1px solid var(--color-border);
-		border-radius: 6px;
+		border-radius: var(--radius-sm);
 		text-decoration: none;
 		transition: border-color var(--transition-base), background var(--transition-base);
 	}
@@ -291,7 +284,7 @@ const formatPeriodEn = (startDate: Date, endDate?: Date) => {
 
 	@media (max-width: 768px) {
 		.main {
-			padding: var(--space-2xl) var(--space-lg) var(--space-3xl);
+			padding-bottom: var(--space-3xl);
 		}
 
 		.project-title {

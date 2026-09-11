@@ -46,27 +46,24 @@ const hasActivities = research.length + development.length + talks.length + awar
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(15rem, 0.62fr) minmax(0, 1.38fr);
-		gap: clamp(var(--space-2xl), 6vw, var(--space-4xl));
-		padding: clamp(var(--space-2xl), 5vw, var(--space-4xl));
+		gap: clamp(var(--space-xl), 4vw, var(--space-3xl));
+		padding: clamp(var(--space-xl), 3vw, var(--space-3xl));
 		overflow: hidden;
 		background: var(--color-bg-elevated);
 		border: 1px solid var(--color-border);
-		border-radius: 1.25rem;
-		box-shadow: 0 1rem 3rem var(--color-accent-soft);
+		border-radius: var(--radius-md);
 	}
 
-	.institution-header { position: relative; z-index: 1; align-self: start; }
+	.institution-header { position: relative; z-index: 1; display: grid; gap: var(--space-2xl); align-self: start; }
 	.institution h2 { max-width: 20rem; font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.5; letter-spacing: -0.02em; }
-	.institution-meta { display: grid; gap: var(--space-lg); margin-top: var(--space-2xl); }
+	.institution-meta { display: grid; gap: var(--space-lg); }
 	.institution-meta div { display: grid; gap: var(--space-xs); }
 	.institution-meta dt { color: var(--color-text-muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; }
 	.institution-meta dd { color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6; }
 	.institution-activities { position: relative; z-index: 1; display: grid; gap: var(--space-2xl); min-width: 0; }
-	.activity-group { padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
-	.activity-group h3 { display: inline-flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-lg); padding: 0.25rem 0.6rem; color: var(--color-text-secondary); background: var(--color-bg-subtle); border-radius: 999px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-	.activity-group h3::before { width: 0.35rem; height: 0.35rem; background: var(--color-text-muted); border-radius: 50%; content: ''; }
-	.activity-group :global(.section) { margin-bottom: 0; }
-	.activity-group :global(.card) { background: var(--color-bg); border-radius: 0.75rem; }
+	.activity-group { display: grid; gap: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
+	.activity-group h3 { color: var(--color-text-secondary); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; }
+	.activity-group :global(.card) { background: var(--color-bg); border-radius: var(--radius-sm); }
 
 	@media (min-width: 769px) {
 		.institution-header { position: sticky; top: var(--space-xl); }
@@ -76,17 +73,14 @@ const hasActivities = research.length + development.length + talks.length + awar
 		.institution {
 			grid-template-columns: 1fr;
 			gap: var(--space-xl);
-			margin-inline: calc(-1 * var(--space-lg));
-			padding: var(--space-2xl) var(--space-lg);
-			border-inline: 0;
-			border-radius: 0;
-			box-shadow: none;
+			padding: var(--space-2xl);
+			border-radius: var(--radius-sm);
 		}
 		.institution h2 { font-size: 1.45rem; }
-		.institution-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-xl); }
+		.institution-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
 		.institution-meta dd { font-size: 0.8rem; }
 		.institution-activities { gap: var(--space-xl); }
 		.activity-group { padding-top: var(--space-md); }
-		.activity-group :global(.card) { border-radius: 0.5rem; }
+		.activity-group :global(.card) { border-radius: var(--radius-sm); }
 	}
 </style>

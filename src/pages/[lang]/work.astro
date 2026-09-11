@@ -11,7 +11,7 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 	`${formatYearMonth(startDate)} - ${endDate ? formatYearMonth(endDate) : locale === 'en' ? 'Present' : '現在'}`;
 ---
 
-<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Work | Akito Nakano' : '業務 | 中野暁登'} titleJa="業務 | 中野暁登" titleEn="Work | Akito Nakano" description={locale === 'en' ? 'Professional experience in software and machine-learning development.' : 'ソフトウェアと機械学習の開発における業務経験を紹介します。'} descriptionJa="ソフトウェアと機械学習の開発における業務経験を紹介します。" descriptionEn="Professional experience in software and machine-learning development.">
+<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Work | Akito Nakano' : '業務 | 中野暁登'} titleJa="業務 | 中野暁登" titleEn="Work | Akito Nakano" description={locale === 'en' ? 'Professional experience in software engineering, machine learning, data science, and joint research, along with technical articles by Akito Nakano.' : 'ソフトウェア開発、機械学習、データサイエンス、共同研究に取り組んだ業務経験と技術記事を紹介します。'} descriptionJa="ソフトウェア開発、機械学習、データサイエンス、共同研究に取り組んだ業務経験と技術記事を紹介します。" descriptionEn="Professional experience in software engineering, machine learning, data science, and joint research, along with technical articles by Akito Nakano.">
 	<main id="main-content" class="main">
 		<header class="page-header"><h1><span class="lang-ja">業務</span><span class="lang-en">Work</span></h1></header>
 		<div class="work-list">
@@ -27,9 +27,15 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 							<p class="position"><span class="lang-ja">{work.position.ja}</span><span class="lang-en">{work.position.en || work.position.ja}</span></p>
 							<p class="work-summary"><span class="lang-ja">{work.summary.ja}</span><span class="lang-en">{work.summary.en || work.summary.ja}</span></p>
 						</section>
-						{work.articles.length > 0 && <section class="work-writing" aria-labelledby={`work-${index}-writing`}>
-							<div class="article-list">{work.articles.map((article) => <a href={article.url} target="_blank" rel="noopener noreferrer" class="article"><h4>{article.title}</h4><span>{formatYearMonth(article.publishedAt)} <span aria-hidden="true">↗</span></span></a>)}</div>
-						</section>}
+						{work.articles.length > 0 && <aside class="work-writing" aria-label={locale === 'ja' ? '執筆した記事' : 'Published articles'}>
+							<div class="article-list">
+								{work.articles.map((article) => (
+									<a href={article.url} target="_blank" rel="noopener noreferrer" class="article">
+										{article.title}
+									</a>
+								))}
+							</div>
+						</aside>}
 					</div>
 				</section>
 			))}
@@ -38,31 +44,26 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 </Layout>
 
 <style>
-	.main { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-xl) var(--space-5xl); }
-	.page-header { max-width: 44rem; padding: clamp(var(--space-3xl), 9vw, var(--space-5xl)) 0 var(--space-4xl); }
-	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-sm); }
-	h1 { font-size: clamp(2.3rem, 5vw, 4.25rem); letter-spacing: -.04em; margin-bottom: var(--space-lg); }
-	.page-header > p:last-child { color: var(--color-text-secondary); }
+	.main { padding-bottom: var(--space-5xl); }
+	.eyebrow { color: var(--color-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 	.work-list { display: grid; gap: var(--space-xl); }
-	.work-chapter { position: relative; display: grid; grid-template-columns: minmax(15rem, .62fr) minmax(0, 1.38fr); gap: clamp(var(--space-2xl), 6vw, var(--space-4xl)); padding: clamp(var(--space-2xl), 5vw, var(--space-4xl)); overflow: hidden; background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: 1.25rem; box-shadow: 0 1rem 3rem var(--color-accent-soft); }
+	.work-chapter { position: relative; display: grid; grid-template-columns: minmax(15rem, .62fr) minmax(0, 1.38fr); gap: clamp(var(--space-xl), 4vw, var(--space-3xl)); padding: clamp(var(--space-xl), 3vw, var(--space-3xl)); overflow: hidden; background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
 	.work-company { position: relative; z-index: 1; align-self: start; }
 	.work-company h2 { max-width: 18rem; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.5; letter-spacing: -.02em; }
-	.period { margin-top: var(--space-xl); color: var(--color-text-secondary); font-size: .85rem; }
-	.company-link { display: inline-flex; gap: var(--space-xs); margin-top: var(--space-md); color: var(--color-text-muted); font-size: .8rem; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; }
+	.work-company { display: grid; gap: var(--space-md); }
+	.period { color: var(--color-text-secondary); font-size: .85rem; }
+	.company-link { display: inline-flex; gap: var(--space-xs); color: var(--color-text-muted); font-size: .8rem; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 3px; }
 	.company-link:hover { color: var(--color-text); text-decoration-color: currentColor; }
 	.work-activities { position: relative; z-index: 1; display: grid; gap: var(--space-2xl); min-width: 0; }
-	.work-duty, .work-writing { padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
-	.work-activities h3 { display: inline-flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-lg); padding: .25rem .6rem; color: var(--color-text-secondary); background: var(--color-bg-subtle); border-radius: 999px; font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-	.work-activities h3::before { width: .35rem; height: .35rem; background: var(--color-text-muted); border-radius: 50%; content: ''; }
-	.position { margin-bottom: var(--space-sm); color: var(--color-text); font-size: 1.1rem; font-weight: 600; }
+	.work-duty { padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
+	.work-activities h3 { color: var(--color-text-secondary); font-size: .8rem; font-weight: 600; letter-spacing: .06em; }
+	.work-duty { display: grid; gap: var(--space-sm); }
+	.position { color: var(--color-text); font-size: 1.1rem; font-weight: 600; }
 	.work-summary { max-width: 46rem; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.9; }
-	.article-list { display: grid; border-top: 1px solid var(--color-border); }
-	.article { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-lg); padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-border); }
-	.article:first-child { padding-top: 0; }
-	.article h4 { font-size: .95rem; font-weight: 500; line-height: 1.6; }
-	.article > span { flex: 0 0 auto; color: var(--color-text-muted); font-size: .78rem; }
-	.article:hover h4 { text-decoration: underline; text-underline-offset: 3px; }
+	.article-list { display: grid; gap: var(--space-xs); }
+	.article { padding-block: var(--space-xs); color: var(--color-text-secondary); font-size: .9rem; line-height: 1.65; text-decoration: underline; text-decoration-color: var(--color-border); text-decoration-thickness: 1px; text-underline-offset: .25em; transition: color var(--transition-fast), text-decoration-color var(--transition-fast); }
+	.article:hover { color: var(--color-text); text-decoration-color: currentColor; }
 	.article:focus-visible, .company-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 	@media (min-width: 769px) { .work-company { position: sticky; top: var(--space-xl); } }
-	@media (max-width: 768px) { .main { padding-inline: var(--space-lg); } .page-header { padding: var(--space-3xl) 0 var(--space-2xl); } h1 { font-size: 2.25rem; } .work-list { gap: 0; } .work-chapter { grid-template-columns: 1fr; gap: var(--space-xl); margin-inline: calc(-1 * var(--space-lg)); padding: var(--space-2xl) var(--space-lg); border-inline: 0; border-radius: 0; box-shadow: none; } .work-company h2 { font-size: 1.45rem; } .period { margin-top: var(--space-lg); } .work-activities { gap: var(--space-xl); } .work-duty, .work-writing { padding-top: var(--space-md); } .position { font-size: 1rem; } .work-summary { font-size: .95rem; } .article { flex-direction: column; gap: var(--space-xs); padding: var(--space-md) 0; } }
+	@media (max-width: 768px) { .work-list { gap: var(--space-lg); } .work-chapter { grid-template-columns: 1fr; gap: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-sm); } .work-company h2 { font-size: 1.45rem; } .work-activities { gap: var(--space-xl); } .work-duty { padding-top: var(--space-md); } .position { font-size: 1rem; } .work-summary { font-size: .95rem; } }
 </style>
