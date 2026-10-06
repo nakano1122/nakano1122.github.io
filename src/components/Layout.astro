@@ -41,6 +41,11 @@ const ogAlternateLocale = locale === 'ja' ? 'en_US' : 'ja_JP';
 const socialImageUrl = new URL('/images/avatars.webp', siteUrl).toString();
 const socialImageAlt = locale === 'ja' ? '中野暁登のプロフィール画像' : 'Portrait of Akito Nakano';
 const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
+const navigationItems = [
+	{ href: localizePath(locale, '/academic'), ja: '大学', en: 'Academic' },
+	{ href: localizePath(locale, '/work'), ja: '業務', en: 'Work' },
+	{ href: localizePath(locale, '/projects'), ja: 'アプリ開発', en: 'Apps' },
+];
 ---
 
 <!doctype html>
@@ -108,6 +113,11 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 				<a class="site-identity" href={localizePath(locale)} aria-label={locale === 'ja' ? '中野暁登のポートフォリオ トップ' : 'Akito Nakano portfolio home'}>
 					<span>Akito Nakano</span><small>Portfolio</small>
 				</a>
+				<nav class="site-navigation site-navigation--desktop" aria-label={locale === 'ja' ? '主要ページ' : 'Primary pages'}>
+					{navigationItems.map(({ href, ja, en }) => (
+						<a href={href}><span class="lang-ja">{ja}</span><span class="lang-en">{en}</span></a>
+					))}
+				</nav>
 				<div class="site-header__controls">
 					<LanguageToggle locale={locale} alternateHref={alternateHref} />
 					<ThemeToggle locale={locale} />
@@ -119,10 +129,10 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 					</summary>
 					<div class="site-menu__panel">
 						<div class="site-menu__content">
-							<nav class="site-navigation" aria-label={locale === 'ja' ? '主要ページ' : 'Primary pages'}>
-								<a href={localizePath(locale, '/academic')}><span class="lang-ja">大学</span><span class="lang-en">Academic</span></a>
-								<a href={localizePath(locale, '/work')}><span class="lang-ja">業務</span><span class="lang-en">Work</span></a>
-								<a href={localizePath(locale, '/projects')}><span class="lang-ja">アプリ開発</span><span class="lang-en">Apps</span></a>
+							<nav class="site-navigation site-navigation--mobile" aria-label={locale === 'ja' ? '主要ページ' : 'Primary pages'}>
+								{navigationItems.map(({ href, ja, en }) => (
+									<a href={href}><span class="lang-ja">{ja}</span><span class="lang-en">{en}</span></a>
+								))}
 							</nav>
 						</div>
 					</div>
@@ -387,21 +397,7 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		text-transform: uppercase;
 	}
 
-	.site-menu {
-		display: contents;
-	}
-
-	.site-menu > summary {
-		display: none;
-	}
-
-	.site-menu__panel {
-		display: contents;
-	}
-
-	.site-menu__content {
-		display: contents;
-	}
+	.site-menu { display: none; }
 
 	.site-navigation {
 		grid-column: 2;
@@ -422,6 +418,10 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 
 	.site-navigation a:hover { color: var(--color-text); }
 	.site-navigation a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+	.site-identity,
+	.site-navigation,
+	.site-header__controls,
+	.site-menu { align-self: center; }
 
 	.site-header__controls {
 		grid-column: 3;
@@ -441,6 +441,8 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 			position: relative;
 			display: block;
 		}
+
+		.site-navigation.site-navigation--desktop { display: none; }
 
 		.site-menu > summary {
 			display: flex;
