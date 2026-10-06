@@ -36,7 +36,7 @@ export default defineConfig({
   integrations: [
     icon({
       include: {
-        mdi: ["weather-sunny", "weather-night", "email-outline", "github", "open-in-new", "at"],
+        mdi: ["weather-sunny", "weather-night", "email-outline", "github", "open-in-new", "at", "menu", "close"],
       },
     }),
     sitemap({

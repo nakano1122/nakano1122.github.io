@@ -1,6 +1,7 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import LanguageToggle from './LanguageToggle.astro';
+import { Icon } from 'astro-icon/components';
 import { localizePath, type Locale } from '@/i18n/routing';
 
 export interface Props {
@@ -107,15 +108,25 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 				<a class="site-identity" href={localizePath(locale)} aria-label={locale === 'ja' ? '中野暁登のポートフォリオ トップ' : 'Akito Nakano portfolio home'}>
 					<span>Akito Nakano</span><small>Portfolio</small>
 				</a>
-				<nav class="site-navigation" aria-label={locale === 'ja' ? '主要ページ' : 'Primary pages'}>
-					<a href={localizePath(locale, '/academic')}><span class="lang-ja">大学</span><span class="lang-en">Academic activities</span></a>
-					<a href={localizePath(locale, '/work')}><span class="lang-ja">業務</span><span class="lang-en">Work</span></a>
-					<a href={localizePath(locale, '/projects')}><span class="lang-ja">アプリ開発</span><span class="lang-en">App development</span></a>
-				</nav>
 				<div class="site-header__controls">
 					<LanguageToggle locale={locale} alternateHref={alternateHref} />
 					<ThemeToggle locale={locale} />
 				</div>
+				<details class="site-menu">
+					<summary aria-label={locale === 'ja' ? 'メニューを開く' : 'Open menu'}>
+						<Icon name="mdi:menu" class="site-menu__open-icon" />
+						<Icon name="mdi:close" class="site-menu__close-icon" />
+					</summary>
+					<div class="site-menu__panel">
+						<div class="site-menu__content">
+							<nav class="site-navigation" aria-label={locale === 'ja' ? '主要ページ' : 'Primary pages'}>
+								<a href={localizePath(locale, '/academic')}><span class="lang-ja">大学</span><span class="lang-en">Academic</span></a>
+								<a href={localizePath(locale, '/work')}><span class="lang-ja">業務</span><span class="lang-en">Work</span></a>
+								<a href={localizePath(locale, '/projects')}><span class="lang-ja">アプリ開発</span><span class="lang-en">Apps</span></a>
+							</nav>
+						</div>
+					</div>
+				</details>
 			</div>
 		</header>
 		<slot />
@@ -322,10 +333,6 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 	}
 
 	@media (max-width: 768px) {
-		:root {
-			--site-header-height: 7.75rem;
-		}
-
 		body > main#main-content {
 			padding-block-start: calc(var(--site-header-height) + var(--space-xl));
 		}
@@ -380,7 +387,24 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 		text-transform: uppercase;
 	}
 
+	.site-menu {
+		display: contents;
+	}
+
+	.site-menu > summary {
+		display: none;
+	}
+
+	.site-menu__panel {
+		display: contents;
+	}
+
+	.site-menu__content {
+		display: contents;
+	}
+
 	.site-navigation {
+		grid-column: 2;
 		display: flex;
 		min-width: 0;
 		justify-content: end;
@@ -400,6 +424,7 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 	.site-navigation a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
 	.site-header__controls {
+		grid-column: 3;
 		display: flex;
 		flex: 0 0 auto;
 		align-items: center;
@@ -408,25 +433,87 @@ const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 
 	@media (max-width: 768px) {
 		.site-header__inner {
-			grid-template-columns: minmax(0, 1fr) auto;
-			padding-block: var(--space-sm);
+			grid-template-columns: minmax(0, 1fr) auto auto;
+		}
+
+		.site-menu {
+			grid-column: 3;
+			position: relative;
+			display: block;
+		}
+
+		.site-menu > summary {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 40px;
+			height: 40px;
+			color: var(--color-text-muted);
+			cursor: pointer;
+			list-style: none;
+		}
+
+		.site-menu > summary::-webkit-details-marker {
+			display: none;
+		}
+
+		.site-menu > summary:focus-visible {
+			outline: 2px solid var(--color-accent);
+			outline-offset: 3px;
+			border-radius: var(--radius-sm);
+		}
+
+		.site-menu__open-icon,
+		.site-menu__close-icon {
+			width: 22px;
+			height: 22px;
+		}
+
+		.site-menu__close-icon,
+		.site-menu[open] .site-menu__open-icon {
+			display: none;
+		}
+
+		.site-menu[open] .site-menu__close-icon {
+			display: block;
+		}
+
+		.site-menu__panel {
+			position: absolute;
+			inset-block-start: calc(100% + var(--space-sm));
+			inset-inline-end: 0;
+			display: block;
+			inline-size: max-content;
+			max-inline-size: calc(100vw - 2 * var(--page-inline));
+			background: var(--color-bg-elevated);
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius-md);
+			box-shadow: 0 1rem 2rem var(--color-accent-soft);
+		}
+
+		.site-menu__content {
+			display: grid;
+			padding: var(--space-md);
 		}
 
 		.site-navigation {
-			grid-column: 1 / -1;
-			width: 100%;
-			justify-content: start;
-			gap: var(--space-md);
+			grid-column: auto;
+			display: grid;
+			gap: var(--space-sm);
+			overflow: visible;
+			white-space: normal;
+		}
+
+		.site-navigation a {
+			padding: var(--space-sm) 0;
+		}
+
+		.site-header__controls {
+			grid-column: 2;
 		}
 	}
 
 	@media (max-width: 360px) {
 		.site-header__inner { gap: var(--space-sm); }
-
-		.site-navigation {
-			gap: var(--space-sm);
-		}
-
-		.site-navigation a { font-size: 0.75rem; }
 	}
 </style>
