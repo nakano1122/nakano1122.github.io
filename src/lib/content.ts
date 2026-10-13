@@ -123,7 +123,6 @@ export interface WorkExperience {
 	period: Period;
 	website?: string;
 	projects: WorkProject[];
-	articles: { title: string; url: string }[];
 }
 
 export interface WorkProject {
@@ -135,6 +134,7 @@ export interface WorkProject {
 	summary: BilingualText;
 	responsibilities: BilingualText[];
 	technologies: string[];
+	articles: { title: string; url: string }[];
 }
 
 const byNewestDate = <T extends { date: Date }>(items: T[]) =>
@@ -328,8 +328,8 @@ export async function loadWork(): Promise<WorkExperience[]> {
 			summary: project.summary,
 			responsibilities: project.responsibilities,
 			technologies: project.technologies,
+			articles: project.articles,
 		})),
-		articles: data.articles,
 	})));
 }
 

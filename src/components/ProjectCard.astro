@@ -3,7 +3,8 @@
  * プロジェクトカードコンポーネント
  * Research と Development で共通利用
  */
-import type { BilingualText } from '@/lib/content';
+import type { BilingualText, Period } from '@/lib/content';
+import { formatYearMonth } from '@/lib/content';
 
 export interface Props {
   href: string;
@@ -12,11 +13,16 @@ export interface Props {
   label?: BilingualText;
   summary?: BilingualText;
   awards?: BilingualText[];
+  period?: Period;
   cta: BilingualText;
   headingLevel: 3 | 4;
 }
 
-const { href, image, title, label, summary, awards = [], cta, headingLevel } = Astro.props;
+const { href, image, title, label, summary, awards = [], period, cta, headingLevel } = Astro.props;
+const periodLabel = period && {
+  ja: `${formatYearMonth(period.startDate)} - ${period.endDate ? formatYearMonth(period.endDate) : '現在'}`,
+  en: `${formatYearMonth(period.startDate)} - ${period.endDate ? formatYearMonth(period.endDate) : 'Present'}`,
+};
 ---
 
 <a class="card" href={href}>
@@ -31,6 +37,12 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel } = A
       <span class="card-label">
         <span class="lang-ja">{label.ja}</span>
         <span class="lang-en">{label.en || label.ja}</span>
+      </span>
+    )}
+    {periodLabel && (
+      <span class="card-period">
+        <span class="lang-ja">{periodLabel.ja}</span>
+        <span class="lang-en">{periodLabel.en}</span>
       </span>
     )}
     {headingLevel === 4 ? (
@@ -144,6 +156,12 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel } = A
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  .card-period {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
   }
 
   .card-summary {

@@ -23,10 +23,19 @@ const institutions = educationEntries.map((education) => ({
 <Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Academic Activities | Akito Nakano' : '学内の活動 | 中野暁登'} titleJa="学内の活動 | 中野暁登" titleEn="Academic Activities | Akito Nakano" description={locale === 'en' ? "Research, development projects, presentations, and awards from Akito Nakano's academic activities at the University of Tsukuba and Shizuoka University." : '筑波大学・静岡大学で取り組んできた情報検索・推薦、ミュージアム支援に関する研究・開発、発表、受賞を紹介します。'} descriptionJa="筑波大学・静岡大学で取り組んできた情報検索・推薦、ミュージアム支援に関する研究・開発、発表、受賞を紹介します。" descriptionEn="Research, development projects, presentations, and awards from Akito Nakano's academic activities at the University of Tsukuba and Shizuoka University.">
 	<main id="main-content" class="main">
 		<header class="page-header"><h1><span class="lang-ja">学内の活動</span><span class="lang-en">Academic Activities</span></h1></header>
-		{institutions.map((institution) => <AcademicInstitutionSection {...institution} locale={locale} />)}
+		<div class="academic-timeline">
+			{institutions.map((institution) => <AcademicInstitutionSection {...institution} locale={locale} />)}
+		</div>
 	</main>
 </Layout>
 
 <style>
 	.main { display: grid; gap: var(--space-xl); padding-bottom: var(--space-5xl); }
+	.academic-timeline { --timeline-date-width: 8.5rem; --timeline-gap: var(--space-lg); position: relative; display: grid; gap: var(--space-xl); padding-block: var(--space-md); }
+	.academic-timeline::before { content: ''; position: absolute; inset-block: 1.25rem; inset-inline-start: calc(var(--timeline-date-width) + var(--timeline-gap) + 0.5rem); width: 1px; background: var(--color-border); }
+
+	@media (max-width: 768px) {
+		.academic-timeline { --timeline-date-width: auto; --timeline-gap: var(--space-md); gap: var(--space-lg); padding-block: 0; }
+		.academic-timeline::before { inset-inline-start: 0.5rem; }
+	}
 </style>

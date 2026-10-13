@@ -30,6 +30,11 @@ projects:
       ja: プロジェクトで得た知見を、会社公式の技術ブログとして社外に公開しました。
       en: Published knowledge gained from projects externally through the company's official technical blog.
     technologies: []
+    articles:
+      - title: LLMに意図を伝える技術 | DDDでコーディングエージェントの選択肢を限定する
+        url: https://note.com/niti_technology/n/n3200ba76c54d
+      - title: 「仕様通りに作ったのに違う」がなぜ起きるのか | DDDのユビキタス言語という考え方
+        url: https://note.com/niti_technology/n/n4617ba43f718
   - name:
       ja: 小中学生向け学習用アプリの開発
       en: Learning application for elementary and junior high school students
@@ -53,9 +58,4 @@ projects:
       - ja: コーディングエージェントを使う開発で、ドメインの言葉を用いて人間が読みやすいコードになるよう設計
         en: Designed code with domain terminology to keep it readable when developing with a coding agent.
     technologies: [TypeScript, React, Vite, Hono]
-articles:
-  - title: LLMに意図を伝える技術 | DDDでコーディングエージェントの選択肢を限定する
-    url: https://note.com/niti_technology/n/n3200ba76c54d
-  - title: 「仕様通りに作ったのに違う」がなぜ起きるのか | DDDのユビキタス言語という考え方
-    url: https://note.com/niti_technology/n/n4617ba43f718
 ---

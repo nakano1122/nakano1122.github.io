@@ -152,16 +152,16 @@ const work = defineCollection({
 					.array(z.object({ ja: z.string(), en: z.string() }))
 					.default([]),
 				technologies: z.array(z.string()).default([]),
+				articles: z
+					.array(
+						z.object({
+							title: z.string(),
+							url: z.string(),
+						}),
+					)
+					.default([]),
 			}),
 		).default([]),
-		articles: z
-			.array(
-				z.object({
-					title: z.string(),
-					url: z.string(),
-				}),
-			)
-			.default([]),
 	}),
 });
 

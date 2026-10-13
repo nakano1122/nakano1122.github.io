@@ -65,16 +65,15 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 											<h4><span class="lang-ja">使用技術</span><span class="lang-en">Technologies</span></h4>
 											<p class="technologies">{project.technologies.join(' / ')}</p>
 										</div>}
+										{project.articles.length > 0 && <aside class="work-writing" aria-label={locale === 'ja' ? '執筆した記事' : 'Published articles'}>
+											<h4><span class="lang-ja">執筆した技術ブログ記事</span><span class="lang-en">Technical blog articles</span></h4>
+											<ul class="article-list">
+												{project.articles.map((article) => <li><a href={article.url} target="_blank" rel="noopener noreferrer" class="article">{article.title}</a></li>)}
+											</ul>
+										</aside>}
 									</section>
 								))}
 							</div>}
-
-							{work.articles.length > 0 && <aside class="work-writing" aria-label={locale === 'ja' ? '執筆した記事' : 'Published articles'}>
-								<h3><span class="lang-ja">執筆した技術ブログ記事</span><span class="lang-en">Technical blog articles</span></h3>
-								<ul class="article-list">
-									{work.articles.map((article) => <li><a href={article.url} target="_blank" rel="noopener noreferrer" class="article">{article.title}</a></li>)}
-								</ul>
-							</aside>}
 						</div>
 					</article>
 				</div>
@@ -113,7 +112,7 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 	.project-meta dd { color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6; }
 	.project-summary { color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.85; }
 	.project-detail { display: grid; gap: var(--space-sm); }
-	.project-detail h4, .work-writing h3 { color: var(--color-text-secondary); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; }
+	.project-detail h4, .work-writing h3, .work-writing h4 { color: var(--color-text-secondary); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; }
 	.project-detail ul { display: grid; gap: var(--space-xs); padding-inline-start: var(--space-lg); color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.75; }
 	.technologies { color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.7; overflow-wrap: anywhere; }
 	.work-writing { display: grid; gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }

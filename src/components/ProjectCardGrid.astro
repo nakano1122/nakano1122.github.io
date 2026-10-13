@@ -24,6 +24,7 @@ const { type, items, locale } = Astro.props;
 			image={research.image}
 			title={research.title}
 			summary={research.summary}
+			period={research.period}
 			cta={{ ja: '研究内容を見る', en: 'Read research' }}
 			headingLevel={4}
 		/>
@@ -36,6 +37,7 @@ const { type, items, locale } = Astro.props;
 			summary={dev.summary}
 			label={dev.area === 'app-development' ? dev.name : undefined}
 			cta={{ ja: '開発詳細を見る', en: 'View development' }}
+			period={dev.period}
 			headingLevel={4}
 		/>
 	))}
