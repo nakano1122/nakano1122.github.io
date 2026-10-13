@@ -70,6 +70,13 @@ const { activities, locale } = Astro.props;
 
   .hobby-activity-card__body :global(p) { margin: 0; }
 
+  .hobby-activity-card__body :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 0.2em;
+  }
+
   .hobby-activity-card__link {
     width: fit-content;
     color: var(--color-accent);

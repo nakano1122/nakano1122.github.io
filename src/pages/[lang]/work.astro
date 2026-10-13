@@ -70,10 +70,10 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 							</div>}
 
 							{work.articles.length > 0 && <aside class="work-writing" aria-label={locale === 'ja' ? '執筆した記事' : 'Published articles'}>
-								<h3><span class="lang-ja">関連する技術記事</span><span class="lang-en">Related articles</span></h3>
-								<div class="article-list">
-									{work.articles.map((article) => <a href={article.url} target="_blank" rel="noopener noreferrer" class="article">{article.title} <span aria-hidden="true">↗</span></a>)}
-								</div>
+								<h3><span class="lang-ja">執筆した技術ブログ記事</span><span class="lang-en">Technical blog articles</span></h3>
+								<ul class="article-list">
+									{work.articles.map((article) => <li><a href={article.url} target="_blank" rel="noopener noreferrer" class="article">{article.title}</a></li>)}
+								</ul>
 							</aside>}
 						</div>
 					</article>
@@ -117,7 +117,7 @@ const formatPeriod = (startDate: Date, endDate?: Date) =>
 	.project-detail ul { display: grid; gap: var(--space-xs); padding-inline-start: var(--space-lg); color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.75; }
 	.technologies { color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.7; overflow-wrap: anywhere; }
 	.work-writing { display: grid; gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
-	.article-list { display: grid; gap: var(--space-xs); }
+	.article-list { display: grid; gap: var(--space-xs); padding-inline-start: var(--space-lg); margin: 0; }
 	.article { color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.65; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: 0.25em; }
 	.article:hover { color: var(--color-text); text-decoration-color: currentColor; }
 	.company-link:focus-visible, .article:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
