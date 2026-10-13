@@ -69,20 +69,25 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel } = A
 
 <style>
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
 	  height: 100%;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    transition: border-color var(--transition-base), background-color var(--transition-base);
+    background: var(--color-bg-elevated);
+    box-shadow: 0 0.75rem 2rem var(--color-accent-soft);
+    transition: border-color var(--transition-base), background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
   }
 
   .card:hover {
 	border-color: var(--color-text-muted);
-	background: var(--color-bg-elevated);
+	background: var(--color-bg-subtle);
+	transform: translateY(-2px);
+	box-shadow: 0 1rem 2.25rem var(--color-accent-soft);
   }
 
   .card:focus-visible {
@@ -94,6 +99,7 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel } = A
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--color-bg-subtle);
+	border-bottom: 1px solid var(--color-border);
   }
 
   .card-image img {
@@ -108,7 +114,7 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel } = A
   }
 
   .card-content {
-    padding: var(--space-lg);
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
@@ -116,14 +122,17 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel } = A
   }
 
   .card-label {
+	display: inline-flex;
+	align-self: flex-start;
     font-size: 0.7rem;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     color: var(--color-text-muted);
-    padding: 0.2em 0.6em;
-    border-radius: 3px;
+    padding: 0.25em 0.7em;
+	  border-radius: 999px;
     background: var(--color-accent-soft);
+	border: 1px solid var(--color-border);
   }
 
   .card-title {
@@ -149,9 +158,13 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel } = A
   }
 
   .card-link {
+	align-self: flex-start;
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--color-text-secondary);
+	text-decoration: underline;
+	text-decoration-color: var(--color-border);
+	text-underline-offset: 0.3em;
     transition: color var(--transition-base);
   }
 
@@ -171,9 +184,11 @@ const { href, image, title, label, summary, awards = [], cta, headingLevel } = A
 
   .card:hover .card-link {
     color: var(--color-text);
+	text-decoration-color: var(--color-text);
   }
 
   @media (max-width: 768px) {
+	.card { border-radius: var(--radius-sm); }
     .card-title {
       font-size: 0.95rem;
     }

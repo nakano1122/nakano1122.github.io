@@ -42,9 +42,9 @@ const socialImageUrl = new URL('/images/avatars.webp', siteUrl).toString();
 const socialImageAlt = locale === 'ja' ? '中野暁登のプロフィール画像' : 'Portrait of Akito Nakano';
 const isProfilePage = /^\/(?:en\/?)?$/.test(Astro.url.pathname);
 const navigationItems = [
-	{ href: localizePath(locale, '/academic'), ja: '大学', en: 'Academic' },
+	{ href: localizePath(locale, '/academic'), ja: '学内活動', en: 'Academic' },
 	{ href: localizePath(locale, '/work'), ja: '業務', en: 'Work' },
-	{ href: localizePath(locale, '/projects'), ja: 'アプリ開発', en: 'Apps' },
+	{ href: localizePath(locale, '/projects'), ja: '趣味', en: 'Hobbies' },
 ];
 ---
 
@@ -252,6 +252,7 @@ const navigationItems = [
 		color: var(--color-text);
 		line-height: 1.75;
 		min-height: 100vh;
+		overflow-x: clip;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 		font-weight: 400;
@@ -329,11 +330,23 @@ const navigationItems = [
 		gap: var(--space-md);
 		max-width: 44rem;
 		padding-block-end: var(--space-2xl);
+		position: relative;
+	}
+
+	.page-header::before {
+		content: '';
+		display: block;
+		width: 2.5rem;
+		height: 0.2rem;
+		margin-block-end: var(--space-xs);
+		background: var(--color-award);
+		border-radius: 999px;
 	}
 
 	.page-header h1 {
 		font-size: clamp(2rem, 4vw, 3.25rem);
 		letter-spacing: -0.04em;
+		max-width: 24ch;
 	}
 
 	/* Section spacing */
@@ -413,6 +426,7 @@ const navigationItems = [
 		color: var(--color-text-secondary);
 		font-size: 0.8rem;
 		font-weight: 500;
+		text-underline-offset: 0.3em;
 		transition: color var(--transition-fast);
 	}
 

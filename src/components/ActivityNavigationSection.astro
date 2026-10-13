@@ -15,7 +15,7 @@ const { locale } = Astro.props;
 	<div class="activity-groups">
 		<div class="activity-group">
 			<a class="activity-card" href={localizePath(locale, '/academic')}>
-				<strong><span class="lang-ja">学内の活動（研究・開発）</span><span class="lang-en">Research, development, presentations, and awards</span></strong>
+					<strong><span class="lang-ja">学内活動（研究・開発）</span><span class="lang-en">Research, development, presentations, and awards</span></strong>
 				<span class="card-action"><span class="lang-ja">詳しく見る</span><span class="lang-en">Explore</span> <span aria-hidden="true">→</span></span>
 			</a>
 		</div>
@@ -27,7 +27,8 @@ const { locale } = Astro.props;
 					<span class="card-action"><span class="lang-ja">詳しく見る</span><span class="lang-en">Explore</span> <span aria-hidden="true">→</span></span>
 				</a>
 				<a class="activity-card" href={localizePath(locale, '/projects')}>
-					<strong><span class="lang-ja">アプリ開発</span><span class="lang-en">Independent development work</span></strong>
+					<strong><span class="lang-ja">趣味</span><span class="lang-en">Hobbies</span></strong>
+					<span class="activity-description"><span class="lang-ja">アプリ開発など、個人で取り組んでいる活動</span><span class="lang-en">Personal activities, including app development</span></span>
 					<span class="card-action"><span class="lang-ja">詳しく見る</span><span class="lang-en">Explore</span> <span aria-hidden="true">→</span></span>
 				</a>
 			</div>
@@ -38,13 +39,17 @@ const { locale } = Astro.props;
 <style>
 	.activity-navigation { display: grid; gap: var(--space-xl); padding-top: var(--space-3xl); border-top: 1px solid var(--color-border); }
 	.activity-navigation__header { display: grid; gap: var(--space-xs); }
-	.activity-navigation h2 { font-size: 1.4rem; }
+	.activity-navigation__header::before { content: ''; width: 2.5rem; height: 0.2rem; background: var(--color-award); border-radius: 999px; }
+	.activity-navigation h2 { font-size: clamp(1.35rem, 2vw, 1.6rem); letter-spacing: -0.02em; }
 	.activity-groups { display: grid; gap: var(--space-2xl); }
 	.activity-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
-	.activity-card { display: grid; grid-template-rows: 1fr auto; align-content: start; gap: var(--space-md); min-height: 8.5rem; padding: var(--space-lg); background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-sm); transition: border-color var(--transition-fast), background-color var(--transition-fast); }
-	.activity-card:hover { border-color: var(--color-text-muted); background: var(--color-bg-subtle); }
+	.activity-card { position: relative; display: grid; grid-template-rows: auto 1fr auto; align-content: start; gap: var(--space-md); min-height: 9rem; padding: var(--space-xl) var(--space-lg) var(--space-lg); background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: 0 0.75rem 2rem var(--color-accent-soft); transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast); }
+	.activity-card::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: var(--space-lg); width: 2.5rem; height: 0.2rem; background: var(--color-award); border-radius: 999px; }
+	.activity-card:hover { border-color: var(--color-text-muted); background: var(--color-bg-subtle); transform: translateY(-2px); box-shadow: 0 1rem 2.25rem var(--color-accent-soft); }
 	.activity-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 	.activity-card strong { max-width: 24rem; font-size: 1.1rem; line-height: 1.5; }
-	.card-action { color: var(--color-text-secondary); font-size: 0.8rem; font-weight: 600; }
-	@media (max-width: 768px) { .activity-navigation { padding-top: var(--space-2xl); } .activity-cards { grid-template-columns: 1fr; } .activity-card { min-height: 0; padding: var(--space-lg); } }
+	.activity-description { color: var(--color-text-secondary); font-size: 0.85rem; line-height: 1.6; }
+	.card-action { color: var(--color-text-secondary); font-size: 0.8rem; font-weight: 600; transition: color var(--transition-fast), transform var(--transition-fast); }
+	.activity-card:hover .card-action { color: var(--color-text); transform: translateX(0.2rem); }
+	@media (max-width: 768px) { .activity-navigation { padding-top: var(--space-2xl); } .activity-cards { grid-template-columns: 1fr; } .activity-card { min-height: 0; padding: var(--space-xl) var(--space-lg) var(--space-lg); } }
 </style>

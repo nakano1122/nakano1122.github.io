@@ -16,7 +16,7 @@ const { development, Content } = await loadDevelopmentById(id);
 const parentPath = development.area === 'academic' ? '/academic' : '/projects';
 const parentLabel = development.area === 'academic'
 	? { ja: '学内の活動に戻る', en: 'Back to Academic Activities' }
-	: { ja: 'アプリ開発に戻る', en: 'Back to App Development' };
+	: { ja: '趣味に戻る', en: 'Back to Hobbies' };
 const title = {
 	ja: `${development.title.ja} | 開発 | 中野暁登`,
 	en: `${development.title.en || development.title.ja} | Development | Akito Nakano`,
@@ -37,8 +37,9 @@ const description = {
 		labelJa: parentLabel.ja,
 		labelEn: parentLabel.en,
 	}}
-	label={development.name}
+	label={development.area === 'app-development' ? development.name : undefined}
 	projectTitle={development.title}
+	summary={development.summary}
 	image={development.image}
 	period={development.period}
 	repository={development.repository}

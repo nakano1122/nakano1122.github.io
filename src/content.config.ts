@@ -86,6 +86,8 @@ const developments = defineCollection({
 		name_en: z.string().optional(),
 		title_ja: z.string(),
 		title_en: z.string().optional(),
+		summary_ja: z.string().optional(),
+		summary_en: z.string().optional(),
 		image_ja: z.string().optional(),
 		image_en: z.string().optional(),
 		repository: z.string().optional(),
@@ -135,7 +137,23 @@ const work = defineCollection({
 		endDate: z.coerce.date().optional(),
 		website: z.string().optional(),
 		position: z.object({ ja: z.string(), en: z.string() }),
+		employmentType: z.object({ ja: z.string(), en: z.string() }).optional(),
 		summary: z.object({ ja: z.string(), en: z.string() }),
+		projects: z.array(
+			z.object({
+				name: z.object({ ja: z.string(), en: z.string() }),
+				startDate: z.coerce.date(),
+				endDate: z.coerce.date().optional(),
+				position: z.object({ ja: z.string(), en: z.string() }).optional(),
+				role: z.object({ ja: z.string(), en: z.string() }).optional(),
+				teamSize: z.object({ ja: z.string(), en: z.string() }).optional(),
+				summary: z.object({ ja: z.string(), en: z.string() }),
+				responsibilities: z
+					.array(z.object({ ja: z.string(), en: z.string() }))
+					.default([]),
+				technologies: z.array(z.string()).default([]),
+			}),
+		).default([]),
 		articles: z
 			.array(
 				z.object({
@@ -158,4 +176,39 @@ const talks = defineCollection({
 	}),
 });
 
-export const collections = { profile, research, papers, developments, awards, education, work, talks };
+const hobbies = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/contents/hobbies' }),
+	schema: z
+		.object({
+			category: z.enum(['machine-learning-study', 'technical-writing']),
+			date: z.coerce.date().optional(),
+			yearMonth: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
+			category_title_ja: z.string(),
+			category_title_en: z.string().optional(),
+			category_description_ja: z.string(),
+			category_description_en: z.string().optional(),
+			title_ja: z.string(),
+			title_en: z.string().optional(),
+			url: z.string().url().optional(),
+		})
+		.refine(({ date, yearMonth }) => date !== undefined || yearMonth !== undefined, {
+			message: 'date または yearMonth のいずれかを指定してください。',
+		})
+		.refine(({ date, yearMonth }) => date === undefined || yearMonth === undefined, {
+			message: 'date と yearMonth は同時に指定できません。',
+		}),
+});
+
+const hobbyCategories = defineCollection({
+	loader: glob({ pattern: '*.md', base: './src/contents/hobby-categories' }),
+	schema: z.object({
+		category: z.enum(['machine-learning-study', 'technical-writing', 'app-development']),
+		date: z.coerce.date(),
+		title_ja: z.string(),
+		title_en: z.string().optional(),
+		description_ja: z.string(),
+		description_en: z.string().optional(),
+	}),
+});
+
+export const collections = { profile, research, papers, developments, awards, education, work, talks, hobbies, hobbyCategories };

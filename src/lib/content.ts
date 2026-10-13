@@ -52,6 +52,7 @@ export interface Development {
 	period: Period;
 	name: BilingualText;
 	title: BilingualText;
+	summary?: BilingualText;
 	image?: BilingualText;
 	repository?: string;
 	links?: string[];
@@ -81,6 +82,29 @@ export interface Talk {
 	url: string;
 }
 
+export type HobbyCategory = 'machine-learning-study' | 'technical-writing';
+
+export type HobbyCategoryId = HobbyCategory | 'app-development';
+
+export interface HobbyCategoryMetadata {
+	category: HobbyCategoryId;
+	date: Date;
+	title: BilingualText;
+	description: BilingualText;
+}
+
+export interface Hobby {
+	id: string;
+	category: HobbyCategory;
+	date: Date;
+	yearMonth: string;
+	categoryTitle: BilingualText;
+	categoryDescription: BilingualText;
+	title: BilingualText;
+	url?: string;
+	Content: any;
+}
+
 export interface Paper {
 	date: Date;
 	title: BilingualText;
@@ -91,12 +115,26 @@ export interface Paper {
 }
 
 export interface WorkExperience {
+	id: string;
 	company: BilingualText;
 	position: BilingualText;
+	employmentType?: BilingualText;
 	summary: BilingualText;
 	period: Period;
 	website?: string;
+	projects: WorkProject[];
 	articles: { title: string; url: string }[];
+}
+
+export interface WorkProject {
+	name: BilingualText;
+	period: Period;
+	position?: BilingualText;
+	role?: BilingualText;
+	teamSize?: BilingualText;
+	summary: BilingualText;
+	responsibilities: BilingualText[];
+	technologies: string[];
 }
 
 const byNewestDate = <T extends { date: Date }>(items: T[]) =>
@@ -126,6 +164,11 @@ const imageFor = (data: { image_ja?: string; image_en?: string }): BilingualText
 
 const organizationFor = (entryId: string) => entryId.split('/')[0] ?? entryId;
 
+const developmentOrganizationFor = (entryId: string) => {
+	const [root, organization] = entryId.split('/');
+	return root === 'academic' ? organization ?? entryId : root ?? entryId;
+};
+
 const researchFor = (
 	data: Awaited<ReturnType<typeof getCollection<'research'>>>[number]['data'],
 	organization: string,
@@ -148,6 +191,7 @@ const developmentFor = (
 	period: { startDate: data.startDate, endDate: data.endDate },
 	name: { ja: data.name_ja, en: data.name_en },
 	title: { ja: data.title_ja, en: data.title_en },
+	summary: data.summary_ja ? { ja: data.summary_ja, en: data.summary_en } : undefined,
 	image: imageFor(data),
 	repository: data.repository,
 	links: data.links,
@@ -182,7 +226,7 @@ export async function loadResearchById(id: string) {
 }
 
 export async function loadDevelopment(): Promise<Development[]> {
-	return byNewestStart((await getCollection('developments')).map((entry) => developmentFor(entry.data, organizationFor(entry.id))));
+	return byNewestStart((await getCollection('developments')).map((entry) => developmentFor(entry.data, developmentOrganizationFor(entry.id))));
 }
 
 export async function loadDevelopmentById(id: string) {
@@ -223,6 +267,36 @@ export async function loadTalks(): Promise<Talk[]> {
 	})));
 }
 
+export async function loadHobbies(): Promise<Hobby[]> {
+	const entries = await getCollection('hobbies');
+	const hobbies = await Promise.all(entries.map(async (entry) => {
+		const { id, data } = entry;
+		const date = data.date ?? new Date(`${data.yearMonth}-01T00:00:00`);
+		return {
+			id,
+			category: data.category,
+			date,
+			yearMonth: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`,
+			categoryTitle: { ja: data.category_title_ja, en: data.category_title_en },
+			categoryDescription: { ja: data.category_description_ja, en: data.category_description_en },
+			title: { ja: data.title_ja, en: data.title_en },
+			url: data.url,
+			Content: (await render(entry)).Content,
+		};
+	}));
+
+	return byNewestDate(hobbies);
+}
+
+export async function loadHobbyCategories(): Promise<HobbyCategoryMetadata[]> {
+	return byNewestDate((await getCollection('hobbyCategories')).map(({ data }) => ({
+		category: data.category,
+		date: data.date,
+		title: { ja: data.title_ja, en: data.title_en },
+		description: { ja: data.description_ja, en: data.description_en },
+	})));
+}
+
 export async function loadPapersByResearchId(researchId: string): Promise<Paper[]> {
 	return byNewestDate((await getCollection('papers'))
 		.filter(({ data }) => data.researchId === researchId)
@@ -237,12 +311,24 @@ export async function loadPapersByResearchId(researchId: string): Promise<Paper[
 }
 
 export async function loadWork(): Promise<WorkExperience[]> {
-	return workByLatestEnd((await getCollection('work')).map(({ data }) => ({
+	return workByLatestEnd((await getCollection('work')).map(({ id, data }) => ({
+		id,
 		company: data.company,
 		position: data.position,
+		employmentType: data.employmentType,
 		summary: data.summary,
 		period: { startDate: data.startDate, endDate: data.endDate },
 		website: data.website,
+		projects: data.projects.map((project) => ({
+			name: project.name,
+			period: { startDate: project.startDate, endDate: project.endDate },
+			position: project.position,
+			role: project.role,
+			teamSize: project.teamSize,
+			summary: project.summary,
+			responsibilities: project.responsibilities,
+			technologies: project.technologies,
+		})),
 		articles: data.articles,
 	})));
 }

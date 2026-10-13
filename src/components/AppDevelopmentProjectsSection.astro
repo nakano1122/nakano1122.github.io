@@ -11,7 +11,7 @@ export interface Props {
 const { projects, locale } = Astro.props;
 ---
 
-<section class="projects" aria-label={locale === 'ja' ? 'プロダクト一覧' : 'Products'}>
+<section class="projects" aria-label={locale === 'ja' ? 'アプリ開発プロジェクト一覧' : 'App development projects'}>
 	{projects.map((project) => {
 		return (
 			<article class="project" id={project.id}>

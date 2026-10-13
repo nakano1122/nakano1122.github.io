@@ -1,22 +1,52 @@
 ---
 import Layout from '@/components/Layout.astro';
 import AppDevelopmentProjectsSection from '@/components/AppDevelopmentProjectsSection.astro';
-import { loadDevelopment } from '@/lib/content';
+import HobbyActivityList from '@/components/HobbyActivityList.astro';
+import { loadDevelopment, loadHobbies, loadHobbyCategories } from '@/lib/content';
 import { alternateLocalePath, locales, type Locale } from '@/i18n/routing';
 
 export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
 const locale = Astro.params.lang as Locale;
-const developments = await loadDevelopment();
+const [developments, hobbies, hobbyCategories] = await Promise.all([loadDevelopment(), loadHobbies(), loadHobbyCategories()]);
 const appProjects = developments.filter((development) => development.area === 'app-development');
+const hobbySections = hobbyCategories.map((category) => ({
+  category,
+  activities: hobbies.filter((hobby) => hobby.category === category.category),
+}));
 ---
 
-	<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'App Development | Akito Nakano' : 'アプリ開発 | 中野暁登'} titleJa="アプリ開発 | 中野暁登" titleEn="App Development | Akito Nakano" description={locale === 'en' ? 'Hackathon projects including an app for unified notification management and an iOS app that helps engineers share accounts.' : 'ハッカソンで開発した、通知を一括管理するアプリと、エンジニア同士のアカウント共有を支援する iOS アプリを紹介します。'} descriptionJa="ハッカソンで開発した、通知を一括管理するアプリと、エンジニア同士のアカウント共有を支援する iOS アプリを紹介します。" descriptionEn="Hackathon projects including an app for unified notification management and an iOS app that helps engineers share accounts.">
+<Layout locale={locale} alternateHref={alternateLocalePath(locale, Astro.url.pathname)} title={locale === 'en' ? 'Hobbies | Akito Nakano' : '趣味 | 中野暁登'} titleJa="趣味 | 中野暁登" titleEn="Hobbies | Akito Nakano" description={locale === 'en' ? 'Personal activities by Akito Nakano, including app development, machine learning study, and technical writing.' : 'アプリ開発や機械学習の勉強、技術記事の執筆など、中野暁登が個人で取り組んでいる活動を紹介します。'} descriptionJa="アプリ開発や機械学習の勉強、技術記事の執筆など、中野暁登が個人で取り組んでいる活動を紹介します。" descriptionEn="Personal activities by Akito Nakano, including app development, machine learning study, and technical writing.">
 	<main id="main-content" class="main">
-		<header class="page-header"><h1><span class="lang-ja">アプリ開発</span><span class="lang-en">App Development</span></h1></header>
-		<AppDevelopmentProjectsSection projects={appProjects} locale={locale} />
+		<header class="page-header">
+			<h1><span class="lang-ja">趣味</span><span class="lang-en">Hobbies</span></h1>
+			<p class="page-intro">
+				<span class="lang-ja">個人で興味を持って取り組んでいる活動を紹介します。</span>
+				<span class="lang-en">Personal activities and projects I pursue out of interest.</span>
+			</p>
+		</header>
+
+		<div class="hobby-sections">
+			{hobbySections.map(({ category, activities }) => (
+				<section class="hobby-section" aria-labelledby={`${category.category}-title`}>
+					<header class="hobby-section__header">
+						<h2 id={`${category.category}-title`}><span class="lang-ja">{category.title.ja}</span><span class="lang-en">{category.title.en || category.title.ja}</span></h2>
+						<p><span class="lang-ja">{category.description.ja}</span><span class="lang-en">{category.description.en || category.description.ja}</span></p>
+					</header>
+					{category.category === 'app-development'
+						? <AppDevelopmentProjectsSection projects={appProjects} locale={locale} />
+						: <HobbyActivityList activities={activities} locale={locale} />}
+				</section>
+			))}
+		</div>
 	</main>
 </Layout>
 
 <style>
 	.main { padding-bottom: var(--space-4xl); }
+	.page-header { display: grid; gap: var(--space-md); }
+	.page-intro, .hobby-section__header p { color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.8; }
+	.hobby-sections { display: grid; gap: var(--space-3xl); }
+	.hobby-section { display: grid; gap: var(--space-xl); }
+	.hobby-section__header { display: grid; gap: var(--space-sm); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--color-border); }
+	.hobby-section__header h2 { font-size: 1.35rem; }
 </style>

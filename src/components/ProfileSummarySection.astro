@@ -30,8 +30,8 @@ const activityItems = [
 	...currentDevelopmentEntries.map((development) => ({
 		type: 'development',
 		href: localizePath(locale, `/development/${development.id}`),
-		labelJa: 'アプリ開発',
-		labelEn: 'Development',
+		labelJa: '趣味',
+		labelEn: 'Hobbies',
 		title: development.name,
 		description: development.title,
 	})),
@@ -110,12 +110,15 @@ const activityItems = [
 		flex-direction: column;
 		gap: var(--space-md);
 		min-width: 0;
+		padding-inline-start: var(--space-lg);
+		border-inline-start: 3px solid var(--color-award);
 	}
 
 	.profile-title {
-		font-size: 1.75rem;
+		font-size: clamp(1.5rem, 3vw, 2rem);
 		font-weight: 700;
 		line-height: 1.5;
+		letter-spacing: -0.025em;
 		color: var(--color-text);
 		overflow-wrap: anywhere;
 	}
@@ -154,6 +157,11 @@ const activityItems = [
 		flex-direction: column;
 		gap: var(--space-lg);
 		min-width: 0;
+		padding: var(--space-lg);
+		background: var(--color-bg-elevated);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		box-shadow: 0 0.75rem 2rem var(--color-accent-soft);
 	}
 
 	.current-work {
@@ -181,11 +189,15 @@ const activityItems = [
 		padding: var(--space-md) 0;
 		border-bottom: 1px solid var(--color-border);
 		text-decoration: none;
-		transition: color var(--transition-base);
+		transition: color var(--transition-base), padding-inline-start var(--transition-base);
 	}
 
 	.work-item:hover .work-title {
 		color: var(--color-accent);
+	}
+
+	.work-item:hover {
+		padding-inline-start: var(--space-sm);
 	}
 
 	.work-kind {
@@ -247,6 +259,15 @@ const activityItems = [
 			grid-template-columns: 1fr;
 			gap: var(--space-2xl);
 			padding: var(--space-xl) 0 var(--space-2xl);
+		}
+
+		.profile-copy {
+			padding-inline-start: var(--space-md);
+		}
+
+		.profile-panel {
+			padding: var(--space-md);
+			border-radius: var(--radius-sm);
 		}
 
 		.profile-title {
