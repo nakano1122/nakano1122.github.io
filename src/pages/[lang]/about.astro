@@ -1,9 +1,0 @@
----
-import { locales } from '@/i18n/routing';
-
-export function getStaticPaths() {
-	return locales.map((lang) => ({ params: { lang } }));
-}
-
-return Astro.redirect(Astro.params.lang === 'en' ? '/en' : '/', 301);
----

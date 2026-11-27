@@ -1,27 +1,11 @@
-# ポートフォリオ
+# nakano1122.github.io（移転済み）
 
-Astro 5 で構築した日英対応のポートフォリオサイトです。
+ポートフォリオは https://akatoki.dev/ に移転しました。
 
-## 開発
+このリポジトリは旧 URL（https://nakano1122.github.io/ 以下のすべてのページ）を新サイトのトップへリダイレクトするためだけに残しています。
 
-```sh
-npm install
-npm run dev
-```
+- `site/index.html`: トップページ用のリダイレクト
+- `site/404.html`: それ以外の全パス用のリダイレクト（GitHub Pages は存在しないパスに 404.html を返すため）
+- `.github/workflows/deploy.yml`: `site/` をそのまま GitHub Pages に公開
 
-公開前の確認は次の2コマンドで行います。
-
-```sh
-npx astro check
-npm run build
-```
-
-## 構成
-
-- `src/contents/`: プロフィール、研究、開発、学歴、業務の Markdown データ
-- `src/content.config.ts`: Markdown のスキーマ
-- `src/lib/content.ts`: 表示用データへの変換と並び替え
-- `src/components/`: 表示コンポーネント
-- `src/pages/`: 公開ページと旧 URL のリダイレクト
-
-コンテンツを追加するときは、既存の同種ファイルを複製し、フロントマターと日英本文を更新します。
+旧 Astro 版のソースは git 履歴から復元できます。
